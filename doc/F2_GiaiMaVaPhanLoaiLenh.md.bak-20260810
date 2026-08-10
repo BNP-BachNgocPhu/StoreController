@@ -1,0 +1,626 @@
+# F2 — Giải mã và phân loại lệnh
+
+| Hạng mục | Nội dung |
+|---|---|
+| Mã chức năng | **F2** |
+| Tên chức năng | Giải mã và phân loại lệnh (Command decode & classify) |
+| Khối hiện thực | Logic tổ hợp thuần trong thân `StoreController` (không phải sub-module riêng) |
+| File RTL tham chiếu | `StoreController.sv` |
+| Sơ đồ đi kèm | `F2_GiaiMaVaPhanLoaiLenh.drawio` |
+| Chức năng liên quan | F1 (nguồn lệnh), F3 (nhánh cấu hình), F4 (nhánh thi hành), F5 (dùng tham số đã bóc) |
+
+---
+
+## 1. Mục đích
+
+Lệnh đi vào StoreController không phải chỉ có một loại. Có lệnh chỉ mang **tham
+số cấu hình** (không sinh ra bất kỳ hoạt động chuyển dữ liệu nào), và có lệnh
+yêu cầu **thực sự chuyển dữ liệu ra ngoài**. Hai loại này phải được tách nhau
+ngay lập tức, vì chúng dẫn tới hai đường xử lý hoàn toàn khác biệt:
+
+| Loại lệnh | Kéo dài bao lâu | Có sinh yêu cầu DMA ? | Có chiếm tài nguyên theo dõi ? |
+|---|---|---|---|
+| Lệnh cấu hình | Đúng **1 chu kỳ** | Không | Không |
+| Lệnh mvout | **Nhiều chục đến nhiều trăm** chu kỳ | Có, rất nhiều | Có |
+
+Chức năng F2 chính là bước phân loại đó. Điều đáng chú ý là toàn bộ việc phân
+loại chỉ gồm **hai phép so sánh**, và cả hai đều là logic tổ hợp thuần — không
+tốn một chu kỳ nào, không dùng một thanh ghi nào. Kết quả của hai phép so sánh
+này lan toả ra khắp khối và quyết định gần như mọi hành vi phía sau.
+
+---
+
+## 2. Điều kiện kích hoạt
+
+F2 **luôn luôn hoạt động**, không cần điều kiện kích hoạt. Ngay khi hàng đợi có
+lệnh ở đầu hàng (`io_deq_valid = 1`, xem F1), các trường `funct` và `rs1` đã sẵn
+sàng ở đầu ra hàng đợi và hai tín hiệu phân loại được tính ngay.
+
+| Tín hiệu kết quả | Biểu thức RTL | Vị trí |
+|---|---|---|
+| `DoConfig` | `funct == 7'h0  &  rs1[1:0] == 2'h2` | `StoreController.sv:225` |
+| `dst_is_spad` | `funct == 7'h17` | `StoreController.sv:220` |
+
+Lưu ý: trường `funct` chỉ được so sánh tại **đúng hai vị trí** này trong toàn bộ
+module — không có phép giải mã `funct` nào khác.
+
+---
+
+## 3. Mô tả chi tiết hoạt động
+
+### 3.1 Bức tranh chung — khối này thực ra chỉ hỏi hai câu
+
+Trước khi đi vào chi tiết, cần nắm một điều: toàn bộ phần "giải mã" của
+StoreController **chỉ gồm hai phép so sánh**, và cả hai đều nhìn vào trường
+`funct` của lệnh đang nằm ở đầu hàng đợi. Không có bảng giải mã, không có máy
+trạng thái giải mã, không có tầng đệm nào. Rà toàn bộ module thì trường `funct`
+chỉ xuất hiện ở đúng hai vị trí: `StoreController.sv:220` và `:225`.
+
+Hai phép so sánh đó trả lời hai câu hỏi hoàn toàn khác nhau:
+
+| Câu hỏi | Tín hiệu trả lời | Quyết định điều gì |
+|---|---|---|
+| *"Đây có phải lệnh cấu hình dành cho đường store không?"* | `DoConfig` | **Số phận của cả lệnh** — nó sẽ đi đường cấu hình hay đường chuyển dữ liệu |
+| *"Nếu là lệnh chuyển dữ liệu thì ghi đi đâu?"* | `dst_is_spad` | **Chỉ địa chỉ đích** — không đụng gì tới đường điều khiển |
+
+Điểm cần nhớ ngay từ đầu: hai tín hiệu này **không cùng đẳng cấp**. `DoConfig`
+là tín hiệu rẽ nhánh cấp cao, chi phối gần như mọi hành vi phía sau. Còn
+`dst_is_spad` chỉ là một công tắc nhỏ, đổi cách tính một con số. Phần lớn hiểu
+nhầm về F2 đến từ chỗ tưởng hai tín hiệu này ngang vai nhau.
+
+Cả hai đều là **logic tổ hợp thuần** — chúng không phải thanh ghi, không tốn chu
+kỳ nào để tính. Ngay khi hàng đợi có lệnh ở đầu hàng, giá trị của chúng đã có mặt
+trên dây. Sở dĩ được như vậy là vì ô nhớ của hàng đợi đọc bất đồng bộ (xem F1
+mục 3.4), nên nội dung lệnh sẵn sàng ngay trong cùng chu kỳ.
+
+> **Một lưu ý về trạng thái ngay sau reset.** Ô nhớ của hàng đợi (`ram_2x274.sv:14`)
+> **không có đường reset**, và cổng đọc của nó thì luôn tích cực (xem F1 mục 6).
+> Vì vậy trong khoảng thời gian từ lúc hết reset cho tới khi lệnh đầu tiên được
+> nạp vào, đầu ra hàng đợi mang giá trị không xác định, kéo theo `DoConfig` và
+> `dst_is_spad` cũng không xác định trên waveform. Điều này **không gây lỗi**, vì
+> tín hiệu báo có lệnh (`io_deq_valid`) đang bằng 0 nên không mạch nào đọc tới hai
+> giá trị đó. Nhưng khi xem waveform cần biết trước để không chẩn đoán nhầm.
+
+### 3.2 Câu hỏi thứ nhất — "đây có phải lệnh cấu hình của tôi không?"
+
+Biểu thức nằm ở `StoreController.sv:225`:
+
+```
+DoConfig  =  (funct == 7'h0)  AND  (rs1[1:0] == 2'h2)
+```
+
+Phải **cả hai vế cùng đúng** thì `DoConfig` mới lên 1. Lý do cần tới hai vế thay
+vì một là như sau.
+
+Trong Gemmini, mọi lệnh cấu hình đều dùng chung một mã `funct = 0`. Riêng mã này
+thì chưa đủ để biết lệnh dành cho khối nào, vì cả LoadController, ExecuteController
+lẫn StoreController đều có lệnh cấu hình riêng. Thứ phân biệt chúng nằm ở hai bit
+thấp nhất của `rs1`. StoreController chỉ nhận đúng một mã: `2'b10`.
+
+Nói cách khác, vế thứ nhất hỏi *"có phải lệnh cấu hình không?"*, còn vế thứ hai
+hỏi *"có phải cấu hình dành cho tôi không?"*. Thiếu vế nào thì lệnh cũng không
+được coi là cấu hình.
+
+> **Ghi chú nguồn — ranh giới bằng chứng.** Cần tách bạch hai loại khẳng định
+> trong đoạn trên:
+>
+> | Khẳng định | Chứng minh được từ 4 file RTL ? |
+> |---|---|
+> | StoreController coi lệnh là lệnh cấu hình **chỉ khi** `rs1[1:0] = 2'b10` | **Có** — `StoreController.sv:225` |
+> | `rs1[1:0]` là một **trường chọn khối**, mỗi khối một mã riêng | **Không** |
+> | Ba mã còn lại (`00`, `01`, `11`) dành cho khối nào | **Không** |
+>
+> Trong cả bốn file, `rs1[1:0]` chỉ xuất hiện hai lần: phép so sánh thật ở
+> `StoreController.sv:225`, và một assertion so sánh trường này với chính nó ở
+> `StoreController.sv:243` (không chứng minh được điều gì — xem F7 mục 3.4).
+> Nghĩa là RTL **không hề mô tả** ý nghĩa của ba mã còn lại.
+>
+> Cách diễn giải "`rs1[1:0]` là trường chọn khối" được lấy từ
+> `NPU_Gemmini_LoadController_Doc_v1.3.pdf` mục 1.1, nơi cho biết `CONFIG_MVIN*`
+> của LoadController dùng `funct = 0` kèm `rs1[1:0] = 01`. Nếu tài liệu đó sai,
+> phần diễn giải này sai theo — nhưng khẳng định về hành vi của StoreController
+> ở dòng đầu bảng vẫn đúng nguyên vẹn.
+
+### 3.3 Câu hỏi thứ hai — "dữ liệu sẽ được ghi đi đâu?"
+
+Biểu thức đơn giản hơn nhiều, nằm ở `StoreController.sv:220`:
+
+```
+dst_is_spad  =  (funct == 7'h17)
+```
+
+Chỉ một phép so sánh, không kèm điều kiện phụ. Tên tín hiệu do chính RTL đặt cho
+biết ý nghĩa: đích của dữ liệu là scratchpad, thay vì bộ nhớ ngoài như trường hợp
+thông thường.
+
+Cần lưu ý ngay: **lệnh `funct = 0x17` vẫn là một lệnh mvout bình thường.** Nó
+không thoả điều kiện `DoConfig` (vì `funct` khác 0), nên vẫn đi theo đường chuyển
+dữ liệu, vẫn xin ô theo dõi, vẫn phát chuỗi yêu cầu DMA, vẫn dùng chung máy trạng
+thái và chung bộ đếm quét. Nó chỉ khác ở **địa chỉ đích của từng beat**, và ở
+**một bit báo hiệu gửi kèm**.
+
+Rà toàn bộ bốn file, `dst_is_spad` chỉ xuất hiện ở **đúng ba vị trí**:
+
+| # | Vị trí | Vai trò |
+|---|---|---|
+| 1 | `StoreController.sv:220` | Khai báo |
+| 2 | `StoreController.sv:514` | Chọn nhánh công thức tính địa chỉ đích `vaddr` |
+| 3 | `StoreController.sv:521` | Đưa thẳng ra cổng `io_dma_req_bits_dest` |
+
+Nghĩa là tín hiệu này không chạm tới máy trạng thái, không chạm tới địa chỉ nguồn
+`laddr`, không chạm tới `len`, `block`, `pool_en`, `store_en`, cũng không chạm tới
+số beat nạp cho khối theo dõi. Phạm vi ảnh hưởng của nó hẹp đúng bằng hai điểm.
+
+### 3.4 Một chi tiết về thời điểm — hai câu trả lời được tra cứu lúc nào
+
+Đây là điểm giúp hiểu đúng luồng hoạt động, và cũng là điểm phân biệt rõ nhất
+hai tín hiệu.
+
+**`DoConfig` chỉ được tra cứu tại đúng một thời điểm: khi máy trạng thái đang
+rảnh.** Rà toàn bộ tám điểm sử dụng `DoConfig`, cả tám đều bị gác bởi điều kiện
+"trạng thái bằng 0", hoặc viết tường minh trong biểu thức, hoặc do nằm trong
+nhánh rảnh của khối tuần tự:
+
+| Điểm sử dụng | Vị trí | Cách bị gác bởi điều kiện rảnh |
+|---|---|---|
+| Phát yêu cầu DMA | `StoreController.sv:229` | Viết tường minh `~(\|control_state)` trong cùng số hạng |
+| Xin ô theo dõi | `StoreController.sv:237` | Viết tường minh |
+| Giữ nguyên trạng thái | `StoreController.sv:305` | Nằm trong nhánh `else` của `if (\|control_state)` |
+| Chốt nhóm cấu hình 1 | `StoreController.sv:309` | Viết tường minh |
+| Chốt nhóm cấu hình 2 | `StoreController.sv:315` | Viết tường minh |
+| Chốt nhóm cấu hình 3 | `StoreController.sv:321` | Viết tường minh |
+| Chốt nhóm cấu hình 4 | `StoreController.sv:326` | Viết tường minh |
+| Nhả lệnh khỏi hàng đợi | `StoreController.sv:446` | Nằm ở nhánh `else` của phép chọn theo `control_state` |
+
+Hệ quả rất đáng chú ý: **một khi lệnh mvout đã bắt đầu chạy, giá trị `DoConfig`
+hoàn toàn bị bỏ qua.** Nó vẫn được tính ở mỗi chu kỳ, vẫn nhấp nháy theo lệnh
+đang ở đầu hàng đợi, nhưng không còn ai đọc tới. Câu trả lời của nó chỉ có giá
+trị đúng vào khoảnh khắc khối đang rảnh và nhìn xuống lệnh kế tiếp.
+
+**Ngược lại, `dst_is_spad` không hề bị gác bởi trạng thái.** Hai dòng dùng nó
+(`:514` và `:521`) không chứa `control_state`. Nghĩa là nó được tra cứu **ở mọi
+chu kỳ, cho mọi beat**, suốt từ đầu tới cuối lệnh. Điều này hợp lý vì nó tham gia
+tính địa chỉ, mà địa chỉ thì phải tính lại cho từng beat một.
+
+Tóm lại sự khác biệt: `DoConfig` được hỏi **một lần rồi thôi**; `dst_is_spad`
+được hỏi **liên tục cho tới khi lệnh kết thúc**.
+
+> **Một lưu ý khi đọc waveform.** Toàn bộ các cổng `io_dma_req_bits_*` được gán
+> tổ hợp mà **không hề bị gác bởi `io_dma_req_valid`** (`StoreController.sv:514-527`).
+> Vì vậy trên waveform sẽ thấy `vaddr`, `laddr`, `len` liên tục thay đổi theo lệnh
+> đang nằm ở đầu hàng đợi, kể cả khi lệnh đó là lệnh cấu hình và chẳng có yêu cầu
+> DMA nào được phát. Chỉ được lấy mẫu các cổng này tại chu kỳ có bắt tay
+> `valid & ready`.
+
+### 3.5 Theo chân một lệnh cấu hình
+
+Giả sử khối đang rảnh và một lệnh cấu hình vừa trở thành lệnh đầu hàng đợi. Trong
+**cùng một chu kỳ**, các việc sau xảy ra theo đúng thứ tự phụ thuộc tổ hợp.
+
+**Bước 1 — Tính hai tín hiệu phân loại.** `DoConfig` lên 1, `dst_is_spad` bằng 0
+(vì `funct = 0` chứ không phải `0x17`).
+
+**Bước 2 — Hai đường bị chặn ngay lập tức.** Cả hai tín hiệu sau đều chứa số hạng
+`~DoConfig` nên bị kéo về 0:
+
+- `cmd_tracker_io_alloc_valid` (`StoreController.sv:237`) — khối không xin ô theo
+  dõi. Đây là điều cần thiết: lệnh cấu hình không sinh giao dịch DMA nào nên
+  không có gì để theo dõi, và quan trọng hơn là **nó không chiếm mất ô theo dõi
+  duy nhất** của khối (xem F6).
+- Số hạng đầu tiên của `io_dma_req_valid` (`StoreController.sv:229`) — không phát
+  yêu cầu DMA nào.
+
+> **Cần nói chính xác ở điểm này.** Tín hiệu `io_dma_req_valid` là phép **hoặc**
+> của bốn số hạng, mỗi số hạng ứng với một trạng thái. `~DoConfig` **chỉ nằm
+> trong số hạng đầu tiên** — số hạng của trạng thái rảnh. Ba số hạng còn lại
+> không hề chứa `DoConfig`. Vì vậy không được phát biểu rằng *"`DoConfig = 1` thì
+> `io_dma_req_valid` luôn bằng 0"*. Phát biểu đúng là: *"khi đang rảnh và
+> `DoConfig = 1` thì không có yêu cầu nào được phát"*. Trong vận hành thực tế hai
+> cách nói cho cùng kết quả, vì lệnh cấu hình chỉ được xử lý lúc rảnh — nhưng khi
+> viết mô hình tham chiếu hoặc thuộc tính hình thức thì phải dùng phát biểu đúng.
+
+**Bước 3 — Nạp thanh ghi cấu hình.** Tại cạnh lên đồng hồ, bốn khối lệnh ghi ở
+`StoreController.sv:309`, `:315`, `:321`, `:326` được xét. Đây là **bốn câu lệnh
+`if` độc lập, không phải một chuỗi if / else-if**, nên một lệnh cấu hình duy nhất
+có thể kích hoạt nhiều khối cùng lúc. Chi tiết từng khối thuộc về F3.
+
+**Bước 4 — Máy trạng thái đứng yên.** Đây là chỗ dễ đọc nhầm nhất trong toàn bộ
+mục 3. Điều kiện tại `StoreController.sv:305` có **thân lệnh rỗng** — chỉ có
+`begin` rồi `end` ngay sau đó. Nhìn qua rất dễ kết luận là "không có tác dụng gì",
+nhưng tác dụng thật nằm ở chỗ khác: khi biểu thức này đúng, luồng thực thi **rơi
+vào nhánh rỗng và do đó bỏ qua phép gán `control_state` ở dòng tiếp theo**. Kết
+quả là trạng thái giữ nguyên giá trị rảnh. Nói cách khác, đây là nhánh "đứng yên"
+được viết bằng cách không làm gì cả.
+
+> Một chi tiết thú vị về mặt logic: số hạng `DoConfig` tại `:305` thực ra **dư
+> thừa**. Vì `cmd_tracker_io_alloc_valid` ở `:237` đã chứa `~DoConfig`, nên khi
+> `DoConfig = 1` thì số hạng `~(alloc_valid & alloc_ready)` trong cùng biểu thức
+> tự động bằng 1 rồi. Dù vậy vẫn phải tính đây là một điểm sử dụng khi rà soát.
+
+**Bước 5 — Nhả lệnh ngay.** Tại `StoreController.sv:446`, nhánh ứng với trạng
+thái rảnh cho `io_deq_ready = deq_valid & DoConfig`. Vì cả hai vế đang đúng, lệnh
+được nhả khỏi hàng đợi ngay trong chu kỳ này.
+
+Kết quả tổng hợp của năm bước: **lệnh cấu hình được tiêu thụ trọn vẹn trong đúng
+một chu kỳ**, chỉ để lại dấu vết ở các thanh ghi cấu hình, không chạm vào máy
+trạng thái, không chiếm ô theo dõi, không sinh yêu cầu DMA nào. Một chuỗi nhiều
+lệnh cấu hình liên tiếp vì thế chạy với tốc độ một lệnh mỗi chu kỳ.
+
+**Một hệ quả ít người để ý: lệnh cấu hình không bao giờ báo hoàn tất.** Cổng
+`io_completed_valid` và `io_completed_bits` được lấy thẳng từ khối theo dõi lệnh
+(`StoreController.sv:509-510`), mà khối này lại chỉ được cấp ô khi `~DoConfig`
+(`:237`). Vì lệnh cấu hình không bao giờ chiếm ô nào, nó cũng **không bao giờ
+sinh ra sự kiện hoàn tất** — nó chỉ ghi thanh ghi rồi lặng lẽ rời hàng đợi. Định
+danh `rob_id` đi kèm lệnh cấu hình vì thế bị bỏ qua hoàn toàn.
+
+Đây là điểm bắt buộc phải nắm khi viết kịch bản kiểm chứng: **một testbench chờ
+tín hiệu hoàn tất cho lệnh cấu hình sẽ treo vĩnh viễn.** Chỉ lệnh mvout mới có
+báo hoàn tất.
+
+### 3.6 Theo chân một lệnh mvout
+
+Bây giờ đến trường hợp ngược lại: khối đang rảnh, lệnh đầu hàng đợi cho
+`DoConfig = 0`.
+
+**Bước 1 — Xin ô theo dõi.** `cmd_tracker_io_alloc_valid` lên 1
+(`StoreController.sv:237`). Đây là bước phải làm trước, vì mỗi lệnh mvout cần một
+ô để đếm phản hồi trả về.
+
+**Bước 2 — Phát beat đầu tiên, nếu xin được ô.** Số hạng đầu của
+`io_dma_req_valid` (`StoreController.sv:229`) có thêm nhân tử
+`_cmd_tracker_io_alloc_ready`. Nghĩa là khối chỉ phát yêu cầu DMA khi **chắc chắn
+đã có ô theo dõi**. Nếu ô đang bị lệnh trước chiếm, không có yêu cầu nào được
+phát và lệnh nằm yên tại đầu hàng đợi.
+
+> Có một sự **bất đối xứng cố ý** giữa hai bước này: tín hiệu xin ô (`:237`)
+> **không** có nhân tử `io_dma_req_ready`, trong khi tín hiệu phát DMA (`:229`)
+> **có** nhân tử `alloc_ready`. Hệ quả là ô theo dõi vẫn được cấp ngay cả trong
+> chu kỳ mà kênh DMA chưa nhận yêu cầu. Khi đó máy trạng thái chuyển sang trạng
+> thái chờ để phát lại beat đầu (xem F4). Không có nguy cơ cấp ô hai lần, vì tín
+> hiệu xin ô đã bị gác bởi điều kiện rảnh.
+
+**Bước 3 — Rời trạng thái rảnh.** Vì `DoConfig = 0`, biểu thức "đứng yên" ở
+`:305` không còn đúng, luồng rơi xuống phép gán ở `:308` và máy trạng thái chuyển
+sang pha thi hành. Chi tiết thuộc về F4.
+
+**Bước 4 — Giữ lệnh lại.** Tại `:446`, nhánh trạng thái rảnh cho
+`io_deq_ready = deq_valid & DoConfig`, mà `DoConfig = 0`, nên lệnh **không** bị
+nhả. Điều này bắt buộc, vì suốt quá trình thi hành mọi phép tính địa chỉ đều đọc
+thẳng `rs1`/`rs2` từ đầu hàng đợi (xem F1 mục 3.5).
+
+**Bước 5 — Trong suốt pha thi hành.** Từ lúc này `DoConfig` không còn được đọc
+nữa, còn `dst_is_spad` thì được đọc lại ở mỗi beat để chọn công thức địa chỉ đích.
+
+> **Một quan sát về giao thức.** Ở nhánh trạng thái rảnh, `io_deq_ready` phụ thuộc
+> tổ hợp vào `_cmd_q_io_deq_valid` (`StoreController.sv:446`). Về nguyên tắc, giao
+> thức Decoupled khuyến nghị tín hiệu `ready` **không** nên phụ thuộc vào `valid`.
+> Ở đây không gây khoá chết, vì `io_deq_valid` của hàng đợi được sinh từ thanh ghi
+> thuần (`Queue2_GemminiCmd.sv:225`) chứ không vòng ngược lại `ready`. Tuy vậy đây
+> là một đường tổ hợp có thật, cần lưu ý khi ghép module và khi viết testbench —
+> tuyệt đối không được lái `deq_valid` theo `deq_ready`.
+
+### 3.7 Nguyên tắc "phần bù" — và điều gì xảy ra khi câu trả lời thứ nhất sai
+
+Đọc lại hai mục 3.5 và 3.6 sẽ thấy một điều: khối **không hề kiểm tra** xem lệnh
+có phải mvout hợp lệ hay không. Nó chỉ hỏi đúng một câu — *"có phải cấu hình
+không?"* — và nếu câu trả lời là không thì lập tức khởi động toàn bộ máy thi hành
+mvout. Đây là cách phân loại **theo phần bù**: chỉ một loại được nhận diện tường
+minh, mọi thứ còn lại rơi vào loại kia.
+
+Cách làm này rất tiết kiệm phần cứng, nhưng đặt ra một giả định ngầm: **tầng phía
+trên đã lọc và chỉ định tuyến những lệnh thuộc nhóm store xuống khối này.**
+
+#### Vì sao một lệnh sai loại lại có thể tới được khối này?
+
+**Trước hết, bên trong StoreController không có bất kỳ bộ lọc nào.** Cổng
+`io_cmd` được nối thẳng vào cổng nạp của hàng đợi (`StoreController.sv:393-394`),
+và điều kiện nạp chỉ gồm đúng hai vế:
+
+```
+do_enq  =  ~full  &  io_enq_valid          (Queue2_GemminiCmd.sv:177)
+```
+
+Không có `funct`, không có `rs1[1:0]`, không có phép kiểm tra hợp lệ nào. Khối
+này **nhận mọi lệnh được trình tới, miễn là hàng đợi còn chỗ**. Vì vậy nói "lệnh
+lọt xuống được" thực ra không chính xác — ở đây không có cửa nào để lọt, khối
+không tự bảo vệ mình.
+
+Tín hiệu báo sẵn sàng nhận lệnh cũng vậy: `io_cmd_ready` bằng đúng "hàng đợi chưa
+đầy" (`StoreController.sv:393` nối tới `Queue2_GemminiCmd.sv:224`). Nó **không xét
+loại lệnh, không xét trạng thái máy trạng thái, cũng không xét ô theo dõi còn trống
+hay không**. Nghĩa là khối vẫn tiếp tục nhận lệnh mới ngay cả khi đang bận truyền
+dở một lệnh mvout dài.
+
+**Vế còn lại là tầng trên có gửi lệnh như vậy xuống hay không.** Điều này không
+thể kết luận từ bốn file RTL trong phạm vi tài liệu, vì logic định tuyến nằm ở
+tầng phát lệnh. Chỉ có thể nêu hai kiểu thiết kế khả dĩ:
+
+| Kiểu thiết kế tầng trên | Hệ quả với StoreController |
+|---|---|
+| **A — Định tuyến theo mã loại:** tầng trên đọc `rs1[1:0]` và chỉ gửi lệnh cấu hình mã `10` xuống đây | An toàn. Phép kiểm tra `rs1[1:0] == 2` trở thành lớp phòng vệ thứ hai, gần như không bao giờ chạm tới |
+| **B — Phát quảng bá:** mọi lệnh `funct = 0` được gửi tới cả ba khối, mỗi khối tự lọc | **Hỏng nặng.** Mỗi lệnh cấu hình của khối khác tới đây sẽ cho `DoConfig = 0` và bị thi hành thành một lệnh mvout rác |
+
+Nói cách khác, **thiết kế hiện tại chỉ đúng nếu tầng trên thuộc kiểu A** — một
+giả định ngầm không được ghi ở đâu trong RTL.
+
+Và ngay cả khi tầng trên thuộc kiểu A, tình huống vẫn có thể xảy ra qua ba đường:
+
+| # | Trường hợp | Mô tả |
+|---|---|---|
+| 1 | Lỗi phần mềm | Thư viện hoặc trình biên dịch điền sai hằng số mã loại, ví dụ sao chép nhầm mẫu mã hoá của lệnh cấu hình MVIN |
+| 2 | Mở rộng về sau | Thêm một loại lệnh cấu hình mới với mã khác, nhưng quên cập nhật đường định tuyến |
+| 3 | Kiểm chứng thiết kế | Kịch bản kích thích âm trong quá trình DV |
+
+**Hậu quả cụ thể** khi tình huống xảy ra: `DoConfig = 0`, lệnh đi trọn vẹn theo
+năm bước ở mục 3.6, sinh ra một chuỗi yêu cầu DMA với các tham số được bóc theo
+bản đồ bit của lệnh mvout — trong khi phần mềm lại điền chúng theo bản đồ bit của
+lệnh cấu hình. Địa chỉ, số hàng, số cột đều là giá trị vô nghĩa.
+
+**Một chi tiết cho thấy người thiết kế đã lường trước tình huống này:** assertion
+tại `StoreController.sv:243-247` mang thông điệp
+*"assert(config_norm_rs1.cmd_type === config_mvout_rs1.cmd_type)"* — ý đồ ban đầu
+đúng là kiểm tra trường mã loại. Nhưng điều kiện được sinh ra lại so sánh
+`rs1[1:0]` với chính nó nên vĩnh viễn không đúng. **Lớp bảo vệ đã được dự định
+nhưng không tồn tại trên thực tế** (xem F7 mục 3.4c).
+
+### 3.8 Chi tiết nhánh `dst_is_spad` — ba khác biệt và một tổ hợp hỏng
+
+Mục 3.3 đã nêu `dst_is_spad` chỉ ảnh hưởng tới địa chỉ đích. Mục này đi sâu vào
+chính chỗ ảnh hưởng đó.
+
+#### 3.8.1 Vị trí trong cây ưu tiên
+
+Biểu thức tính `vaddr` (`StoreController.sv:514`) là một mux ba nhánh lồng nhau,
+và `dst_is_spad` nằm ở **tầng chọn ngoài cùng**:
+
+```
+vaddr = dst_is_spad
+          ? rs1[31:0] + row_counter × rs1[63:32]                       ← nhánh A
+          : (pooling hoặc 1-D)
+              ? rs1[39:0] + (porow×pool_out_dim + pocol) × stride      ← nhánh B
+              : rs1[39:0] + row_counter × stride                       ← nhánh C
+```
+
+Thứ tự này có một hệ quả quan trọng: **khi `funct = 0x17` thì nhánh B và C không
+bao giờ được chọn**, bất kể cấu hình pooling đang bật hay tắt. Tín hiệu
+`dst_is_spad` **đè lên** mọi lựa chọn chế độ quét ở phần tính địa chỉ đích.
+
+#### 3.8.2 Ba khác biệt giữa nhánh A và nhánh C
+
+| Hạng mục | Nhánh A (`funct = 0x17`) | Nhánh C (mvout thường) |
+|---|---|---|
+| Địa chỉ nền | `rs1[31:0]` — **32 bit** | `rs1[39:0]` — **40 bit** |
+| Nguồn bước nhảy | `rs1[63:32]` — lấy **từ chính lệnh** | Thanh ghi `stride` — nạp bởi lệnh cấu hình trước đó |
+| Cần lệnh cấu hình đi trước ? | **Không** | **Có** |
+
+**a) Địa chỉ nền hẹp hơn tám bit.** Nhánh A ghép `{8'h0, rs1[31:0]}`, nghĩa là
+tám bit cao của `vaddr` 40 bit luôn bằng 0. Lệnh `funct = 0x17` vì thế chỉ trỏ
+được vào vùng địa chỉ 32 bit thấp, trong khi mvout thường trỏ được toàn bộ 40 bit.
+
+**b) Bước nhảy nằm ngay trong lệnh.** Nhánh A lấy bước nhảy từ `rs1[63:32]`, nên
+lệnh này tự chứa đủ mọi tham số địa chỉ và **không cần một lệnh cấu hình đi
+trước**. Đây là khác biệt về mặt sử dụng đáng chú ý nhất: mvout thường luôn phải
+có `CONFIG_STORE` nạp `stride` trước, còn `funct = 0x17` thì không.
+
+**c) Hai trường bit chồng lấn nhau.** Vì nhánh A đọc `rs1[31:0]` còn nhánh C đọc
+`rs1[39:0]`, tám bit `rs1[39:32]` mang **hai ý nghĩa khác nhau** tuỳ nhánh:
+
+| Lát bit | Ý nghĩa ở nhánh A | Ý nghĩa ở nhánh C |
+|---|---|---|
+| `rs1[31:0]` | Địa chỉ nền | Phần thấp của địa chỉ nền |
+| `rs1[39:32]` | **Phần thấp của bước nhảy** | **Phần cao của địa chỉ nền** |
+| `rs1[63:40]` | Phần cao của bước nhảy | Không tham gia tính `vaddr` |
+
+Hệ quả thực tế: cùng một giá trị `rs1` gửi cho hai nhánh sẽ cho hai địa chỉ nền
+hoàn toàn khác nhau, lệch nhau đúng bằng `rs1[39:32]` dịch trái 32 bit.
+
+#### 3.8.3 Tổ hợp `funct = 0x17` kèm pooling — một tổ hợp hỏng
+
+Đây là hệ quả trực tiếp của thứ tự ưu tiên ở mục 3.8.1, và là điểm cần cảnh báo
+rõ nhất.
+
+Nhánh A tính địa chỉ bằng `row_counter`. Nhưng bộ đếm này chỉ được cập nhật khi
+**không** ở chế độ pooling — điều kiện cập nhật tại `StoreController.sv:317` có
+số hạng `~(|pool_stride)`. Vì vậy khi `pool_stride ≠ 0`:
+
+| Thành phần | Hành vi |
+|---|---|
+| Máy trạng thái | Vào pha quét pooling bình thường (F4) |
+| Số beat sinh ra | Vẫn đúng công thức pooling (F5) |
+| Địa chỉ **nguồn** `laddr` | Vẫn quét đúng theo lưới pooling |
+| `row_counter` | **Đóng băng ở 0 suốt cả lệnh** |
+| Địa chỉ **đích** `vaddr` | `rs1[31:0] + 0 × rs1[63:32]` = **hằng số** |
+
+Kết quả: **toàn bộ các beat của lệnh đều ghi vào cùng một địa chỉ đích duy nhất.**
+Đường đọc vẫn đúng, chỉ đường ghi hỏng — các beat ghi đè lên nhau và chỉ còn lại
+beat cuối cùng.
+
+Cần nhấn mạnh thêm hai điểm. Thứ nhất, `pool_stride` là **thanh ghi dính**: nó
+giữ nguyên giá trị cho tới khi có lệnh cấu hình khác ghi đè. Một lệnh
+`funct = 0x17` phát sau một lệnh cấu hình bật pooling sẽ **kế thừa** trạng thái
+pooling đó dù bản thân nó không khai báo gì. Thứ hai, **không có assertion nào
+chặn tổ hợp này** — hai assertion đang hoạt động (`StoreController.sv:249`,
+`:255`) chỉ kiểm tra điều kiện số mảnh lớn hơn 1, hoàn toàn không liên quan tới
+`dst_is_spad`.
+
+### 3.9 Cùng một thanh ghi, hai cách đọc — bản đồ bit đầy đủ
+
+Phần này trả lời câu hỏi thực tế nhất: sau khi phân loại xong, khối bóc tham số
+từ đâu ra?
+
+Câu trả lời ngắn: **bóc trực tiếp từ `rs1`/`rs2` bằng logic tổ hợp**, không qua
+thanh ghi trung gian nào, không tốn chu kỳ nào. Nhưng cùng một lát bit lại mang ý
+nghĩa hoàn toàn khác nhau tuỳ theo lệnh là cấu hình hay mvout — đây chính là lý do
+việc phân loại ở các mục trước quan trọng đến vậy.
+
+**a) Khi là lệnh cấu hình (`DoConfig = 1`):**
+
+| Lát bit | Dùng làm | Vị trí RTL |
+|---|---|---|
+| `rs1[1:0]` | Mã loại cấu hình (bắt buộc `= 2`) | `StoreController.sv:225` |
+| `rs1[3:2]` | `activation` — mã hàm kích hoạt | `StoreController.sv:311` |
+| `rs1[5:4]` | `pool_stride` | `StoreController.sv:312` |
+| `rs1[7:6]` | `pool_size` | `StoreController.sv:313` |
+| `rs1[9:8]` | `pool_upad` — đệm phía trên | `StoreController.sv:329` |
+| `rs1[11:10]` | `pool_lpad` — đệm phía trái | `StoreController.sv:330` |
+| `rs1[23:20]` | 4 bit cao của `acc_scale` | `StoreController.sv:316` |
+| `rs1[31:24]` | `pool_out_dim` | `StoreController.sv:322` |
+| `rs1[39:32]` | `pool_porows` | `StoreController.sv:327` |
+| `rs1[47:40]` | `pool_pocols` | `StoreController.sv:328` |
+| `rs1[55:48]` | `pool_orows` | `StoreController.sv:323` |
+| `rs1[63:56]` | `pool_ocols` | `StoreController.sv:324` |
+| `rs2[31:0]` | `stride` — bước nhảy giữa hai hàng trong bộ nhớ ngoài | `StoreController.sv:310` |
+| `rs2[63:32]` | 32 bit thấp của `acc_scale`, đồng thời là giá trị canh gác | `StoreController.sv:315-316` |
+| `rs1[19:12]` | **Không được dùng** | — |
+
+**b) Khi là lệnh mvout (`DoConfig = 0`):**
+
+| Lát bit | Dùng làm | Vị trí RTL |
+|---|---|---|
+| `rs1[39:0]` | Địa chỉ nền (nhánh thông thường và nhánh pooling) | `StoreController.sv:514` |
+| `rs1[31:0]` | Địa chỉ nền (chỉ nhánh `dst_is_spad`) | `StoreController.sv:514` |
+| `rs1[63:32]` | Bước nhảy (chỉ nhánh `dst_is_spad`) | `StoreController.sv:514` |
+| `rs2[12:0]` | Địa chỉ cục bộ nền | `StoreController.sv:520` |
+| `rs2[13]` | `garbage_bit` | `StoreController.sv:519` |
+| `rs2[25:14]` | `garbage` | `StoreController.sv:518` |
+| `rs2[29]` | `read_full_acc_row` | `StoreController.sv:232` |
+| `rs2[30]` | `accumulate` | `StoreController.sv:516` |
+| `rs2[31]` | `is_acc_addr` | `StoreController.sv:515` |
+| `rs2[38:32]` | Số cột | `StoreController.sv:221-222`, `:235` |
+| `rs2[53:48]` | Số hàng | `StoreController.sv:265`, `:269`, `:318`, `:506` |
+| `rs2[28:26]`, `rs2[47:39]`, `rs2[63:54]` | **Không được dùng** | — |
+
+Nhìn hai bảng cạnh nhau sẽ thấy rõ mức độ chồng lấn. Ví dụ `rs1[63:56]` ở lệnh
+cấu hình là số cột ảnh vào, còn ở lệnh mvout tới scratchpad lại là phần cao của
+bước nhảy. Cùng tám bit, hai ý nghĩa không liên quan gì nhau. Đây là lý do một
+lệnh bị phân loại sai không chỉ "chạy sai một chút" mà sinh ra tham số hoàn toàn
+vô nghĩa.
+
+Hai điểm cuối cần lưu ý:
+
+**Số mảnh không nằm sẵn trong lệnh.** Giá trị `blocks = ⌈số_cột / 32⌉` được tính
+ra bằng phép chia và phép lấy dư tại `StoreController.sv:221-222`, chứ không phải
+đọc từ một trường bit nào. Cách dùng thuộc về F5.
+
+**Lát `rs2[28:26]` là điểm khác biệt với LoadController.** Ở LoadController lát
+này mang trường `norm_cmd`, nhưng ở StoreController **không hề được tham chiếu**.
+Cần lưu ý khi tái sử dụng testbench hoặc mô hình tham chiếu giữa hai khối.
+
+---
+
+## 4. Sơ đồ khối hoạt động
+
+### 4.1 Quy ước hình vẽ
+
+| Hình | Ý nghĩa |
+|---|---|
+| Bo tròn hai đầu, nền xám nhạt | Điểm bắt đầu / điểm kết thúc |
+| Chữ nhật, nền trắng | Một hành động, một phép xử lý |
+| Hình thoi, nền trắng | Một điều kiện rẽ nhánh |
+| Hình bình hành, nền trắng | Dữ liệu vào / dữ liệu ra |
+| Chữ nhật có cạnh kép, nền xám nhạt | Tiến trình con, mô tả chi tiết ở chức năng khác |
+| Elipse, nền xám | Điểm nối, điểm quay lại |
+| Chữ nhật nét đứt | Ghi chú bổ sung |
+
+### 4.2 Sơ đồ
+
+> **[CHÈN HÌNH F2.1]** — *Sơ đồ hoạt động F2: Giải mã và phân loại lệnh*
+>
+> File nguồn draw.io: `F2_GiaiMaVaPhanLoaiLenh.drawio`
+
+### 4.3 Đối chiếu sơ đồ với phần mô tả
+
+Sơ đồ mô tả **đường đi của một lệnh qua khâu phân loại**, từ lúc lệnh xuất hiện ở
+đầu hàng đợi cho tới lúc nó rẽ vào một trong hai số phận. Bảng dưới ánh xạ từng
+khối sang tiểu mục mô tả và vị trí RTL tương ứng.
+
+| Thứ tự trên sơ đồ | Khối | Hình | Mục mô tả | Vị trí RTL |
+|---|---|---|---|---|
+| 1 | BẮT ĐẦU | Bo tròn | — | — |
+| 2 | Đọc ở đầu hàng đợi: `funct`, `rs1[1:0]` | Hình bình hành | **3.1** | `StoreController.sv:220`, `:225` |
+| 3 | `funct = 0x00` và `rs1[1:0] = 2` ? | Thoi | **3.2** | `StoreController.sv:225` |
+| 4 | Lệnh CẤU HÌNH (`DoConfig = 1`) | Chữ nhật | **3.2** | `StoreController.sv:225` |
+| 5 | Nạp thanh ghi cấu hình (F3) | Tiến trình con | **3.5** (bước 3) | `StoreController.sv:309`, `:315`, `:321`, `:326` |
+| 6 | ↺ IDLE | Elipse | **3.5** (bước 4 và 5) | `StoreController.sv:305`, `:446` |
+| 7 | `funct = 0x17` ? | Thoi | **3.3** | `StoreController.sv:220` |
+| 8 | MVOUT → scratchpad (`dst_is_spad = 1`) | Chữ nhật | **3.3**, **3.8** | `StoreController.sv:514`, `:521` |
+| 9 | MVOUT → bộ nhớ ngoài (`dst_is_spad = 0`) | Chữ nhật | **3.3**, **3.8** | `StoreController.sv:514`, `:521` |
+| 10 | Bóc tham số từ `rs1`/`rs2` | Chữ nhật | **3.9** | `StoreController.sv:221-222`, `:232`, `:269`, `:515-520` |
+| 11 | Khởi động chuỗi yêu cầu DMA (F4, F5) | Tiến trình con | **3.6** (bước 1–3) | `StoreController.sv:229`, `:237` |
+| 12 | → Thi hành lệnh | Bo tròn | **3.6** | — |
+| 13 | Ghi chú nét đứt | Ghi chú | **3.1**, **3.7**, **3.8.2** | `StoreController.sv:220`, `:225`, `:514` |
+
+**Hai tiểu mục không có khối tương ứng trên sơ đồ**, vì chúng mô tả tính chất chứ
+không phải một bước trong luồng:
+
+| Tiểu mục | Nội dung | Vì sao không vẽ |
+|---|---|---|
+| 3.4 | Thời điểm hai câu trả lời được tra cứu | Nói về **khi nào** kết quả được đọc, không phải một bước rẽ nhánh. Sơ đồ luồng không biểu diễn được trục thời gian này |
+| 3.8.3 | Tổ hợp `funct = 0x17` kèm pooling bị hỏng | Là một **tình huống sai** nằm ngoài luồng vận hành đúng; đưa vào sơ đồ sẽ làm rối nhánh chính |
+
+> **Một điểm cần diễn giải khi đọc sơ đồ.** Hai khối số 10 và 11 được vẽ nối tiếp
+> nhau, nhưng trong phần cứng chúng **không xảy ra tuần tự**. Việc bóc tham số là
+> logic tổ hợp thuần, diễn ra đồng thời với việc phát yêu cầu DMA, trong cùng một
+> chu kỳ (mục 3.9). Thứ tự trên sơ đồ chỉ phản ánh quan hệ phụ thuộc dữ liệu —
+> phải có tham số thì mới tính được nội dung yêu cầu — chứ không phải hai chu kỳ
+> khác nhau.
+
+---
+
+## 5. Bảng tín hiệu liên quan
+
+| Tín hiệu | Loại | Độ rộng | Ý nghĩa | Vị trí RTL |
+|---|---|---|---|---|
+| `_cmd_q_io_deq_bits_cmd_inst_funct` | Dây nội bộ | 7 | Mã chức năng lệnh, lấy từ đầu hàng đợi | `StoreController.sv:186`, `:448` |
+| `_cmd_q_io_deq_bits_cmd_rs1` | Dây nội bộ | 64 | Toán hạng 1 của lệnh đầu hàng | `StoreController.sv:187`, `:456` |
+| `_cmd_q_io_deq_bits_cmd_rs2` | Dây nội bộ | 64 | Toán hạng 2 của lệnh đầu hàng | `StoreController.sv:188`, `:457` |
+| `_cmd_q_io_deq_valid` | Dây nội bộ | 1 | Có lệnh hợp lệ ở đầu hàng đợi | `StoreController.sv:185`, `:447` |
+| `DoConfig` | Dây tổ hợp | 1 | **Kết quả phân loại 1**: đây là lệnh cấu hình | `StoreController.sv:225` |
+| `dst_is_spad` | Dây tổ hợp | 1 | **Kết quả phân loại 2**: đích là scratchpad | `StoreController.sv:220` |
+| `_blocks_T_1` | Dây tổ hợp | 7 | Phần dư của phép chia số cột cho 32 | `StoreController.sv:221` |
+| `_blocks_T_3` | Dây tổ hợp | 7 | Số mảnh `blocks = ⌈cols/32⌉` | `StoreController.sv:222` |
+| `io_dma_req_bits_dest` | Cổng ra | 1 | Đích của dữ liệu, bằng chính `dst_is_spad` | `StoreController.sv:128`, `:521` |
+
+---
+
+## 6. Điểm cần lưu ý
+
+| # | Nội dung | Ảnh hưởng |
+|---|---|---|
+| 1 | Phân loại theo phần bù: mọi lệnh **không phải** cấu hình đều được thi hành như mvout | Một lệnh sai định tuyến sẽ được thi hành thay vì bị từ chối. Phụ thuộc hoàn toàn vào tầng định tuyến phía trên |
+| 2 | `funct = 0x00` nhưng `rs1[1:0] ≠ 2` sẽ bị coi là lệnh mvout | Đây là hệ quả trực tiếp của điểm 1, nhưng nguy hiểm hơn vì lệnh trông rất giống lệnh cấu hình |
+| 3 | Assertion tại `StoreController.sv:243-247` liên quan tới `rs1[1:0]` **không bao giờ kích hoạt** vì so sánh một tín hiệu với chính nó | Không có lưới an toàn nào cho hai điểm trên. Chi tiết ở F7 |
+| 4 | Toàn bộ F2 là logic tổ hợp, không có thanh ghi | Kết quả phân loại thay đổi ngay khi lệnh đầu hàng đổi. Đây là lý do lệnh **bắt buộc** phải được giữ nguyên tại đầu hàng đợi trong suốt quá trình thi hành (xem F1, mục 3.5) |
+| 5 | `rs2[28:26]` không được dùng ở StoreController (khác LoadController) | Khi tái sử dụng testbench hoặc tài liệu của LoadController cần loại bỏ trường này |
+| 6 | `rs1[19:12]` và `rs2[47:39]`, `rs2[63:54]` không được dùng | Có thể dùng làm bit dự phòng, nhưng hiện tại phần cứng bỏ qua hoàn toàn |
+
+---
+
+## 7. Đối chiếu RTL — bảng kiểm tra
+
+| # | Khẳng định trong tài liệu | Vị trí xác minh | Kết quả |
+|---|---|---|---|
+| 1 | `DoConfig = (funct == 7'h0) & (rs1[1:0] == 2'h2)` | `StoreController.sv:225` | ĐÚNG |
+| 2 | `dst_is_spad = (funct == 7'h17)` | `StoreController.sv:220` | ĐÚNG |
+| 3 | `funct` chỉ được so sánh tại đúng 2 vị trí trong toàn module | Rà toàn file: `funct` xuất hiện ở `:186` (khai báo), `:220`, `:225`, `:448` (nối dây) | ĐÚNG |
+| 4 | `DoConfig` chặn phát yêu cầu DMA | `StoreController.sv:229` — số hạng `~DoConfig` | ĐÚNG |
+| 5 | `DoConfig` chặn xin ô theo dõi lệnh | `StoreController.sv:237` — `~DoConfig` | ĐÚNG |
+| 6 | `DoConfig` chặn chuyển trạng thái khỏi trạng thái rảnh | `StoreController.sv:305` | ĐÚNG |
+| 7 | `DoConfig` mở 4 nhóm chốt thanh ghi cấu hình | `StoreController.sv:309`, `:315`, `:321`, `:326` | ĐÚNG |
+| 8 | `DoConfig` gây nhả lệnh ngay ở nhánh "đang rảnh" | `StoreController.sv:446` | ĐÚNG |
+| 9 | Tổng cộng `DoConfig` được dùng ở 8 điểm | Rà toàn file: `:229`, `:237`, `:305`, `:309`, `:315`, `:321`, `:326`, `:446` | ĐÚNG |
+| 10 | `dst_is_spad` chỉ được dùng ở 2 điểm | Rà toàn file: `:514`, `:521` | ĐÚNG |
+| 11 | `io_dma_req_bits_dest = dst_is_spad` | `StoreController.sv:521` | ĐÚNG |
+| 12 | Nhánh `dst_is_spad` dùng `rs1[31:0]` làm nền và `rs1[63:32]` làm bước nhảy | `StoreController.sv:514` | ĐÚNG |
+| 13 | Nhánh còn lại dùng `rs1[39:0]` làm nền và thanh ghi `stride` làm bước nhảy | `StoreController.sv:514` | ĐÚNG |
+| 14 | `blocks = ⌈cols/32⌉` tính từ `rs2[38:32]` | `StoreController.sv:221-222` | ĐÚNG |
+| 15 | Số hàng lấy từ `rs2[53:48]` | `StoreController.sv:265`, `:269`, `:318`, `:506` | ĐÚNG |
+| 16 | Các cờ địa chỉ cục bộ lấy từ `rs2[31]`, `rs2[30]`, `rs2[29]`, `rs2[13]`, `rs2[25:14]`, `rs2[12:0]` | `StoreController.sv:515`, `:516`, `:232`, `:519`, `:518`, `:520` | ĐÚNG |
+| 17 | Bản đồ bit cấu hình (mục 3.6a) đầy đủ và không thiếu lát nào | `StoreController.sv:310-316`, `:322-324`, `:327-330` | ĐÚNG |
+| 18 | `rs1[19:12]`, `rs2[28:26]`, `rs2[47:39]`, `rs2[63:54]` không xuất hiện trong RTL | Rà toàn bộ tham chiếu `rs1[...]` / `rs2[...]` trong `StoreController.sv` | ĐÚNG |
+| 19 | Toàn bộ F2 là logic tổ hợp, không có thanh ghi riêng | `StoreController.sv:220`, `:225` khai báo bằng `wire`, không có `reg` tương ứng | ĐÚNG |
+| 20 | Assertion tại `:243-247` so sánh `rs1[1:0]` với chính nó | `StoreController.sv:243` | ĐÚNG |
+
+**Kết luận kiểm tra:** 20/20 khẳng định khớp với RTL. Sơ đồ
+`F2_GiaiMaVaPhanLoaiLenh.drawio` có 12 khối chức năng, tất cả đều được đối chiếu
+ở bảng mục 4.3.

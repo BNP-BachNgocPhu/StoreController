@@ -1,0 +1,224 @@
+<mxfile host="app.diagrams.net" pages="1">
+    <diagram name="So do khoi hoat dong - DMACommandTracker" id="scdk5">
+        <mxGraphModel dx="1108" dy="607" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1020" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="SƠ ĐỒ KHỐI HOẠT ĐỘNG — Khối 5: DMACommandTracker (Theo dõi lệnh DMA đang bay)" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="16" width="1640" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="Logic tuần tự (sequential) — sub-module DMACommandTracker_1, instance cmd_tracker (StoreController.sv:500-512). Bảng theo dõi chỉ có ĐÚNG 1 SLOT gồm 3 thanh ghi cmds_0_valid, cmds_0_tag_rob_id[5:0], cmds_0_bytes_left[13:0] (sv:78-80): cấp phát khi slot rỗng → giảm bộ đếm mỗi lượt phản hồi DMA → phát cmd_completed và giải phóng slot khi bộ đếm bằng 0.&lt;br&gt;Ký hiệu sv:NN trong hình chỉ số dòng của DMACommandTracker_1.sv; tham chiếu nối dây ghi rõ StoreController.sv:NN. Chiều tín hiệu: TRÁI → PHẢI." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="46" width="1640" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_in" value="INPUT" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="150" y="88" width="62" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_proc" value="KHỐI XỬ LÝ — Theo dõi lệnh DMA đang bay (1 slot)" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="88" width="950" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_out" value="OUTPUT" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="88" width="57" height="20" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="IN_fsm" value="&lt;b&gt;Control FSM (Khối 3)&lt;/b&gt;&lt;br&gt;io_alloc_valid&lt;br&gt;= ~(|control_state) &amp;amp; _cmd_q_io_deq_valid &amp;amp; ~DoConfig&lt;br&gt;(StoreController.sv:237, 503)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="140" width="260" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="IN_clk" value="&lt;b&gt;Cổng ngoài module&lt;/b&gt;&lt;br&gt;clock, reset (StoreController.sv:501-502)&lt;br&gt;— nguồn đồng hồ và tín hiệu khởi tạo lại cho 3 thanh ghi tuần tự (sv:100-110)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="230" width="260" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="IN_inq" value="&lt;b&gt;Input Queue (Khối 6, cmd_q)&lt;/b&gt;&lt;br&gt;io_alloc_bits_tag_rob_id[5:0]&lt;br&gt;= _cmd_q_io_deq_bits_rob_id_bits&lt;br&gt;(StoreController.sv:505)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="290" width="260" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="IN_dmagen" value="&lt;b&gt;DMA Request Generation (Khối 4)&lt;/b&gt;&lt;br&gt;io_alloc_bits_bytes_to_read[13:0]&lt;br&gt;(chọn theo pool_stride / mvout_1d_enabled&lt;br&gt;— StoreController.sv:506)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="380" width="260" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="IN_resp" value="&lt;b&gt;Cổng vào ngoài module&lt;/b&gt;&lt;br&gt;io_dma_resp_valid → io_request_returned_valid&lt;br&gt;(StoreController.sv:507)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="480" width="260" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="IN_cplrdy" value="&lt;b&gt;Cổng vào ngoài module&lt;/b&gt;&lt;br&gt;io_completed_ready → io_cmd_completed_ready&lt;br&gt;(StoreController.sv:508)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="562" width="260" height="66" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="D1" value="&lt;b&gt;Slot rỗng và có yêu cầu cấp phát?&lt;/b&gt;&lt;br&gt;_GEN_0 = io_alloc_valid &amp;amp; ~cmds_0_valid&amp;nbsp; (sv:99)&lt;br&gt;(io_alloc_ready = ~cmds_0_valid — sv:131)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="150" width="240" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="P1" value="&lt;b&gt;Cấp phát slot (nạp lệnh mới)&lt;/b&gt;&lt;br&gt;_GEN_0 = io_alloc_valid &amp;amp; ~cmds_0_valid&amp;nbsp; (sv:99)&lt;br&gt;&lt;br&gt;Khi _GEN_0 = 1 và ~reset:&lt;br&gt;&amp;nbsp;&amp;nbsp;cmds_0_valid &amp;lt;= 1&amp;nbsp; (sv:103 — số hạng ~reset chi phối, reset = 1 vẫn cho cmds_0_valid = 0)&lt;br&gt;Khi _GEN_0 = 1 (không chịu reset đồng bộ):&lt;br&gt;&amp;nbsp;&amp;nbsp;cmds_0_tag_rob_id &amp;lt;= io_alloc_bits_tag_rob_id[5:0]&amp;nbsp; (sv:104-105)&lt;br&gt;&amp;nbsp;&amp;nbsp;cmds_0_bytes_left &amp;lt;= io_alloc_bits_bytes_to_read[13:0]&amp;nbsp; (sv:108-109)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="300" width="300" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="P2" value="&lt;b&gt;Đếm ngược bộ đếm phản hồi&lt;/b&gt;&lt;br&gt;if (io_request_returned_valid)&lt;br&gt;&amp;nbsp;&amp;nbsp;cmds_0_bytes_left &amp;lt;= cmds_0_bytes_left - 14'h1&amp;nbsp; (sv:106-107)&lt;br&gt;else if (_GEN_0)&lt;br&gt;&amp;nbsp;&amp;nbsp;cmds_0_bytes_left &amp;lt;= io_alloc_bits_bytes_to_read&amp;nbsp; (sv:108-109)&lt;br&gt;&lt;br&gt;&lt;b&gt;Thứ tự ưu tiên:&lt;/b&gt; nhánh trừ 1 đứng TRƯỚC nhánh nạp mới; khi io_request_returned_valid và _GEN_0 cùng tích cực trong một chu kỳ thì phản hồi thắng, giá trị bytes_to_read bị bỏ qua.&lt;br&gt;&lt;br&gt;&lt;b&gt;LƯU Ý VỀ TÊN GỌI:&lt;/b&gt; mỗi xung phản hồi chỉ trừ đúng 1, do đó cmds_0_bytes_left đếm SỐ LƯỢT PHẢN HỒI DMA còn lại, KHÔNG phải số byte còn lại.&lt;br&gt;&lt;br&gt;&lt;b&gt;KHÔNG CÓ ĐIỀU KIỆN BẢO VỆ:&lt;/b&gt; phép trừ chỉ phụ thuộc io_request_returned_valid, không kiểm tra cmds_0_valid cũng không kiểm tra cmds_0_bytes_left &amp;gt; 0. Nếu phản hồi trở về khi cmds_0_bytes_left = 14'h0 thì bộ đếm cuộn vòng về 14'h3FFF; chỉ assertion mô phỏng (sv:91-96) phát hiện, phần cứng tổng hợp không chặn." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="480" width="300" height="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="P_SLOT" value="&lt;b&gt;SLOT DUY NHẤT (đúng 1 phần tử)&lt;/b&gt;&lt;br&gt;Khai báo tại sv:78-80, chỉ 3 thanh ghi, không có mảng:&lt;br&gt;&amp;nbsp;• cmds_0_valid — slot đang giữ lệnh&lt;br&gt;&amp;nbsp;• cmds_0_tag_rob_id[5:0] — mã ROB của lệnh&lt;br&gt;&amp;nbsp;• cmds_0_bytes_left[13:0] — số lượt phản hồi còn lại&lt;br&gt;&lt;br&gt;Hậu tố _1 trong tên DMACommandTracker_1 là chỉ số biến thể do trình sinh RTL đặt, không mang nghĩa số slot; số slot được xác định bằng cách đếm thanh ghi thực tế." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="150" width="300" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="D2" value="&lt;b&gt;Lệnh đã hoàn tất?&lt;/b&gt;&lt;br&gt;io_cmd_completed_valid_0 =&lt;br&gt;cmds_0_valid &amp;amp; (cmds_0_bytes_left == 14'h0)&lt;br&gt;(sv:81)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="395" width="300" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="P3" value="&lt;b&gt;Phát cmd_completed &amp;amp; giải phóng slot&lt;/b&gt;&lt;br&gt;io_cmd_completed_valid = io_cmd_completed_valid_0&amp;nbsp; (sv:132)&lt;br&gt;io_cmd_completed_bits_tag_rob_id = cmds_0_tag_rob_id&amp;nbsp; (sv:133)&lt;br&gt;cmds_0_valid &amp;lt;= ~(reset | io_cmd_completed_ready &amp;amp; io_cmd_completed_valid_0) &amp;amp; (_GEN_0 | cmds_0_valid)&amp;nbsp; (sv:103)&lt;br&gt;→ slot chỉ bị xoá khi bắt tay ready &amp;amp; valid hoàn tất, hoặc khi reset. _GEN_0 và bắt tay hoàn tất loại trừ nhau (một bên cần ~cmds_0_valid, bên kia cần cmds_0_valid)." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="545" width="300" height="140" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="NOTE_assert" value="&lt;b&gt;GHI CHÚ — 2 assertion chỉ dùng khi mô phỏng&lt;/b&gt;&lt;br&gt;(bọc trong `ifndef SYNTHESIS, sv:83-98; không tổng hợp thành phần cứng, không ảnh hưởng chức năng)&lt;br&gt;&lt;br&gt;_GEN = io_request_returned_valid &amp;amp; ~reset&amp;nbsp; (sv:82)&lt;br&gt;&lt;br&gt;&lt;b&gt;A1 (sv:85-90)&lt;/b&gt; assert(cmds_0_valid): kích hoạt khi _GEN &amp;amp; ~cmds_0_valid — phản hồi DMA trở về trong khi không có slot nào đang bận.&lt;br&gt;&lt;br&gt;&lt;b&gt;A2 (sv:91-96)&lt;/b&gt; assert(bytes_left &amp;gt;= bytes_read): chống đếm vượt mức (over-completion); do lượng trừ mỗi lần cố định bằng 1, netlist rút gọn điều kiện lỗi thành _GEN &amp;amp; (cmds_0_bytes_left == 14'h0).&lt;br&gt;&lt;br&gt;Ngoài ra sv:101-102 lặp lại A1 dưới nhãn assert__assert, đặt trong khối always chính." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="1360" y="290" width="300" height="235" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="OUT_allocready" value="&lt;b&gt;Control FSM (Khối 3)&lt;/b&gt;&lt;br&gt;io_alloc_ready = ~cmds_0_valid (sv:131) → _cmd_tracker_io_alloc_ready (nối tại StoreController.sv:504, khai báo sv:183)&lt;br&gt;(a) là một số hạng của io_dma_req_valid_0 ở nhánh IDLE (StoreController.sv:229);&lt;br&gt;(b) cùng cmd_tracker_io_alloc_valid (sv:237) tạo bắt tay cấp phát, quyết định FSM rời trạng thái IDLE (sv:305-308: bắt tay không thành thì giữ nguyên control_state).&lt;br&gt;&lt;b&gt;Không&lt;/b&gt; tham gia điều kiện dequeue cmd_q — io_deq_ready của cmd_q do StoreController.sv:446 quyết định." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="1360" y="150" width="300" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="OUT_completed" value="&lt;b&gt;Cổng ra ngoài module&lt;/b&gt;&lt;br&gt;io_completed_valid ← io_cmd_completed_valid&lt;br&gt;io_completed_bits[5:0] ← io_cmd_completed_bits_tag_rob_id&lt;br&gt;(StoreController.sv:509-510) → ReservationStation" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="1400" y="545" width="250" height="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="OUT_busy" value="&lt;b&gt;io_busy (cổng ra ngoài)&lt;/b&gt;&lt;br&gt;io_busy = _cmd_q_io_deq_valid | _cmd_tracker_io_busy&lt;br&gt;(StoreController.sv:528) — hai khối nội bộ cùng lái" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;fontFamily=Helvetica;spacingLeft=8;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="1400" y="665" width="250" height="75" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="E_clk" value="clock, reset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#d6b656;fillColor=#fff2cc;" parent="1" source="IN_clk" target="P_SLOT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="345" y="257"/>
+                            <mxPoint x="345" y="136"/>
+                            <mxPoint x="1170" y="136"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E1" value="io_alloc_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#d79b00;fillColor=#ffe6cc;" parent="1" source="IN_fsm" target="D1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E2" value="io_alloc_bits_tag_rob_id[5:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.17;entryDx=0;entryDy=0;strokeColor=#6c8ebf;fillColor=#dae8fc;" parent="1" source="IN_inq" target="P1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E3" value="io_alloc_bits_bytes_to_read[13:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.71;entryDx=0;entryDy=0;strokeColor=#9673a6;fillColor=#e1d5e7;" parent="1" source="IN_dmagen" target="P1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E4" value="io_request_returned_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;strokeColor=#d6b656;fillColor=#fff2cc;" parent="1" source="IN_resp" target="P2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E5" value="io_cmd_completed_ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#d6b656;fillColor=#fff2cc;" parent="1" source="IN_cplrdy" target="P3" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="190" y="730"/>
+                            <mxPoint x="1170" y="730"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E6" value="Đúng: _GEN_0 = 1 → cấp phát" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;fontColor=#2d7600;" parent="1" source="D1" target="P1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="490" y="290"/>
+                            <mxPoint x="700" y="290"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E7" value="io_alloc_ready = ~cmds_0_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="D1" target="OUT_allocready" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="490" y="122"/>
+                            <mxPoint x="1510" y="122"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E8" value="Sai: cmds_0_valid=1 → bỏ qua io_alloc_valid, giữ nguyên slot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;fontColor=#a50e0e;" parent="1" source="D1" target="P_SLOT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E9" value="cmds_0_valid, cmds_0_tag_rob_id[5:0],&lt;div&gt;cmds_0_bytes_left[13:0] ← giá trị nạp&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.165;exitDx=0;exitDy=0;entryX=0;entryY=0.55;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P1" target="P_SLOT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1000" y="328"/>
+                            <mxPoint x="1000" y="260"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E10" value="cmds_0_bytes_left &amp;lt;= cmds_0_bytes_left - 14'h1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.11;exitDx=0;exitDy=0;entryX=0;entryY=0.9;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P2" target="P_SLOT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="975" y="505"/>
+                            <mxPoint x="975" y="330"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E11" value="cmds_0_valid, cmds_0_bytes_left[13:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P_SLOT" target="D2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E12" value="Đúng: io_cmd_completed_valid_0 = 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;fontColor=#2d7600;" parent="1" source="D2" target="P3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E13" value="Sai: ~cmds_0_valid (slot rỗng) hoặc cmds_0_bytes_left ≠ 0 → chưa phát completed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.21;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;fontColor=#a50e0e;" parent="1" source="D2" target="P2" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="960" y="428"/>
+                            <mxPoint x="960" y="527"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E14" value="io_cmd_completed_valid,&lt;div&gt;io_cmd_completed_bits_tag_rob_id[5:0]&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P3" target="OUT_completed" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E15" value="io_busy = cmds_0_valid (sv:134)&lt;div&gt;→ _cmd_tracker_io_busy (StoreController.sv:511, khai báo sv:184)&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P_SLOT" target="OUT_busy" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1345" y="320"/>
+                            <mxPoint x="1345" y="702"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E16" value="cmds_0_valid &amp;lt;= 0 (giải phóng slot, sv:103)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;align=left;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;strokeColor=#82b366;fillColor=#d5e8d4;" parent="1" source="P3" target="P_SLOT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="985" y="643"/>
+                            <mxPoint x="985" y="360"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="lg_title" value="&lt;b&gt;CHÚ GIẢI MÀU &amp;amp; HÌNH DẠNG&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="756" width="400" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_trk" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="782" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_trk" value="&lt;b&gt;Xanh lá&lt;/b&gt; = DMACommandTracker (Khối 5 — khối đang vẽ) — slot 1 phần tử, đếm ngược lượt phản hồi, phát cmd_completed; cũng là màu cổng ra io_completed_* vì do một mình Khối 5 lái" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="780" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_fsm" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="806" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_fsm" value="&lt;b&gt;Cam&lt;/b&gt; = Control FSM (Khối 3) — nguồn io_alloc_valid và là đích của io_alloc_ready" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="804" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_inq" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="830" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_inq" value="&lt;b&gt;Xanh dương&lt;/b&gt; = Input Queue (Khối 6) — nguồn io_alloc_bits_tag_rob_id[5:0]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="828" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_dmagen" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="854" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_dmagen" value="&lt;b&gt;Tím&lt;/b&gt; = DMA Request Generation (Khối 4) — nguồn io_alloc_bits_bytes_to_read[13:0]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="852" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_port" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="878" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_port" value="&lt;b&gt;Vàng&lt;/b&gt; = cổng vào ngoài module — clock, reset (StoreController.sv:501-502); io_dma_resp_valid và io_completed_ready (nối thẳng vào io_request_returned_valid, io_cmd_completed_ready)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="876" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_gray" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#bac8d3;strokeColor=#23445d;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="902" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_gray" value="&lt;b&gt;Xám xanh&lt;/b&gt; = cổng ra io_busy — có từ 2 khối nội bộ trở lên cùng lái (cmd_q và cmd_tracker)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="900" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_note" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#999999;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="926" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_note" value="&lt;b&gt;Xám nhạt&lt;/b&gt; = ghi chú assertion chỉ dùng khi mô phỏng (không tổng hợp thành phần cứng)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="96" y="924" width="1000" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_note" value="Hình chữ nhật = khối chức năng · Hình thoi = khối quyết định (rẽ nhánh Đúng/Sai).&lt;br&gt;&lt;b&gt;Quy tắc bus:&lt;/b&gt; màu mũi tên = màu của khối NGUỒN phát tín hiệu (đồng bộ với StoreController_ArchitectureOverview)." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;fontFamily=Helvetica;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="956" width="1000" height="34" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

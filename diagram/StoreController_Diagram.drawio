@@ -1,0 +1,233 @@
+<mxfile host="65bd71144e" pages="1">
+    <diagram name="StoreController (Top)" id="page-storecontroller">
+        <mxGraphModel dx="1802" dy="1091" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1600" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title1" value="StoreController" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="591" y="159" width="700" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="sc_boundary" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#333333;strokeWidth=3;verticalAlign=top;fontSize=24;fontStyle=1;align=left;spacingLeft=20;spacingTop=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="371" y="219" width="1180" height="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="cmd_q" value="Queue2_GemminiCmd&#xa;&#xa;Command buffer&#xa;depth 2, 274-bit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=17;fontStyle=1;verticalAlign=middle;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="471" y="229" width="280" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl_fsm" value="Control FSM &amp;amp; Datapath" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=22;fontStyle=1;verticalAlign=top;align=left;spacingLeft=20;spacingTop=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="471" y="519" width="980" height="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="inst_decoder" value="Command Decode&#xa;&#xa;Classify MVOUT vs CONFIG,&#xa;destination SPAD vs ACC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=15;fontStyle=1;verticalAlign=middle;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="501" y="759" width="260" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="control_fsm_blk" value="Control FSM&#xa;control_state[1:0]&#xa;&#xa;IDLE, WAIT_FIRST_BEAT,&#xa;SWEEP_LINEAR, SWEEP_POOL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=15;fontStyle=1;verticalAlign=middle;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="821" y="589" width="260" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="dma_req_builder" value="DMA Request Builder&#xa;vaddr, laddr, len, block, acc_act, acc_scale, pool_en, store_en" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=16;fontStyle=1;verticalAlign=middle;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="501" y="969" width="920" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sweep_counters" value="Sweep Counters&#xa;&#xa;row, block — linear, 1D&#xa;porow, pocol — 1D, pooling&#xa;wrow, wcol — pooling" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=15;fontStyle=1;verticalAlign=middle;align=center;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="831" y="769" width="260" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="config_regs" value="Config Registers (12)&#xa;&#xa;stride, activation, acc_scale&#xa;pool_* — 9 pooling fields" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=15;fontStyle=1;verticalAlign=middle;align=center;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1151" y="769" width="280" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="cmd_tracker" value="DMACommandTracker_1&#xa;&#xa;1 in-flight command&#xa;counts DMA responses" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=17;fontStyle=1;verticalAlign=middle;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="811" y="229" width="280" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_clk" value="clock &amp;amp; reset" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1;fontSize=16;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="131" y="219" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_cmd" value="io_cmd_*&#xa;(*valid, *bits_*)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="131" y="269" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_dma_resp" value="io_dma_resp_valid&#xa;(pulse only)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="131" y="409" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_dma_req_rdy" value="io_dma_req_ready" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="131" y="624" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_comp_rdy" value="io_completed_ready" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d4edda;strokeColor=#28a745;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="131" y="509" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_cmd_rdy" value="io_cmd_ready" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="399" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_dma_req" value="io_dma_req_*&#xa;(*valid, *bits_*)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="964" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_completed" value="io_completed_*&#xa;(*valid, *bits[5:0])" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="219" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_busy" value="io_busy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1;fontSize=14;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="549" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_counter" value="io_counter_event_signal_*&#xa;(*11, *12, *13, *14)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="604" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_status" value="io_dma_req_bits_status_*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1631" y="319" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#b85450;exitX=1;exitY=0.5;entryX=-0.002;entryY=0.022;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;" parent="1" source="in_clk" target="sc_boundary" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_dma_req_rdy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#9673a6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Helvetica;" parent="1" source="in_dma_req_rdy" target="control_fsm_blk" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_comp_rdy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#28a745;exitX=1;exitY=0.5;entryX=0.139;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;" parent="1" source="in_comp_rdy" target="cmd_tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="331" y="529"/>
+                            <mxPoint x="331" y="419"/>
+                            <mxPoint x="850" y="419"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_cmdq_ready" value="enq.ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#6c8ebf;exitX=0.81;exitY=1;entryX=0;entryY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=12;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_q" target="out_cmd_rdy" edge="1">
+                    <mxGeometry x="0.4545" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="698" y="409"/>
+                            <mxPoint x="1101" y="409"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_ctrl_busy" value="tracker busy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#d6b656;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=12;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_tracker" target="out_busy" edge="1">
+                    <mxGeometry x="-0.0235" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1571" y="309"/>
+                            <mxPoint x="1571" y="569"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_cmdq_busy" value="not empty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#d6b656;exitX=0.996;exitY=0.898;entryX=0;entryY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=12;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_q" target="out_busy" edge="1">
+                    <mxGeometry x="0.5545" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="781" y="373"/>
+                            <mxPoint x="781" y="494"/>
+                            <mxPoint x="1561" y="494"/>
+                            <mxPoint x="1561" y="569"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_cmd_in" value="" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=10;width=18;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="in_cmd" target="cmd_q" edge="1">
+                    <mxGeometry x="-0.1111" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_dma_resp" value="resp pulse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#9673a6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.323;entryY=0.998;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="in_dma_resp" target="cmd_tracker" edge="1">
+                    <mxGeometry x="-0.3138" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="331" y="449"/>
+                            <mxPoint x="341" y="449"/>
+                            <mxPoint x="901" y="449"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_cmdq_deq" value="GemminiCmd" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=18;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=0.5;exitY=1;fontSize=14;fontStyle=1;verticalAlign=middle;align=right;spacingRight=6;exitDx=0;exitDy=0;entryX=0.418;entryY=0.009;entryDx=0;entryDy=0;entryPerimeter=0;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_q" target="inst_decoder" edge="1">
+                    <mxGeometry x="-0.4065" y="-11" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <mxPoint x="617" y="759" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_dma_req_out" value="DMA Request" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=18;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=14;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="dma_req_builder" target="out_dma_req" edge="1">
+                    <mxGeometry x="-0.2381" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_ctrl_tracker" value="alloc" style="rounded=0;html=1;shape=flexArrow;startArrow=classic;endArrow=classic;startFill=1;endFill=1;startSize=8;endSize=10;width=16;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=14;fontStyle=1;verticalAlign=middle;align=left;spacingLeft=8;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="control_fsm_blk" target="cmd_tracker" edge="1">
+                    <mxGeometry x="0.3" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_cmdq_tracker" value="rob_id[5:0]" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=10;width=14;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;verticalAlign=bottom;fontSize=11;fontStyle=1;verticalAlign=middle;align=center;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_q" target="cmd_tracker" edge="1">
+                    <mxGeometry width="50" relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="bus_completed_out" value="completed (rob_id)" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=10;width=18;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;exitX=1;exitY=0.2;entryX=0;entryY=0.5;fontSize=13;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="cmd_tracker" target="out_completed" edge="1">
+                    <mxGeometry width="50" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1491" y="259"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_counter_out" value="event signals" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=16;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=13;fontStyle=1;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="control_fsm_blk" target="out_counter" edge="1">
+                    <mxGeometry x="-0.0182" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1561" y="644"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_dec_fsm" value="DoConfig" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=0.663;exitY=0.003;entryX=0;entryY=0.75;exitDx=0;exitDy=0;entryDx=0;entryDy=0;fontSize=13;fontStyle=1;fontColor=default;labelBackgroundColor=none;align=left;exitPerimeter=0;fontFamily=Helvetica;" parent="1" source="inst_decoder" target="control_fsm_blk" edge="1">
+                    <mxGeometry x="-0.4846" y="-7" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="674" y="672"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_dec_cfg" value="rs1/rs2 fields" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=0.9;exitY=0;entryX=0.2;entryY=0;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="inst_decoder" target="config_regs" edge="1">
+                    <mxGeometry x="-0.72" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="735" y="744"/>
+                            <mxPoint x="1207" y="744"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_fsm_cfg_wen" value="write-en @ IDLE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=#82b366;dashed=1;exitX=1;exitY=0.3;entryX=0.7;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontStyle=1;verticalAlign=middle;align=right;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="control_fsm_blk" target="config_regs" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1347" y="628"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_dec_dma" value="dest, laddr, len" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.15;entryY=0;fontSize=13;fontStyle=1;verticalAlign=middle;align=right;spacingRight=6;exitDx=0;exitDy=0;fontColor=default;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="inst_decoder" target="dma_req_builder" edge="1">
+                    <mxGeometry x="-0.3939" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_fsm_row" value="advance" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=13;fontStyle=1;verticalAlign=middle;align=left;spacingLeft=8;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="control_fsm_blk" target="sweep_counters" edge="1">
+                    <mxGeometry x="-0.3333" y="10" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_fsm_dma" value="req.valid" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;exitX=0;exitY=0.8;entryX=0.309;entryY=0;fontSize=13;fontStyle=1;verticalAlign=middle;align=right;spacingRight=6;entryDx=0;entryDy=0;entryPerimeter=0;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="control_fsm_blk" target="dma_req_builder" edge="1">
+                    <mxGeometry x="0.35" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="785" y="693"/>
+                            <mxPoint x="785" y="950"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_cfg_dma" value="config values" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.85;entryY=0;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;spacingRight=6;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="config_regs" target="dma_req_builder" edge="1">
+                    <mxGeometry x="-0.2" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="int_row_dma" value="counter values" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=8;width=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.489;entryY=0.008;fontSize=13;fontStyle=1;verticalAlign=middle;align=left;spacingLeft=8;exitDx=0;exitDy=0;entryDx=0;entryDy=0;entryPerimeter=0;labelBackgroundColor=none;fontFamily=Helvetica;" parent="1" source="sweep_counters" target="dma_req_builder" edge="1">
+                    <mxGeometry x="-0.4036" y="10" width="50" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="bus_mstatus" value="status_* (passthrough)" style="rounded=0;html=1;shape=flexArrow;startArrow=none;endArrow=classic;endFill=1;startSize=8;endSize=10;width=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;entryX=0;entryY=0.5;fontSize=13;fontStyle=1;labelBackgroundColor=none;exitX=1;exitY=0.85;exitDx=0;exitDy=0;exitPerimeter=0;fontFamily=Helvetica;" parent="1" source="cmd_q" target="out_status" edge="1">
+                    <mxGeometry width="50" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="771" y="478"/>
+                            <mxPoint x="1596" y="478"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend_title" value="Legend" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="386" y="1120" width="200" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="clock/reset #f8cecc – command bus #dae8fc – DMA bus #e1d5e7 – tracker/alloc #ffe6cc&#xa;completed ready #d4edda – busy/counter #fff2cc – FSM datapath #d5e8d4 – boundary #f5f5f5&#xa;Wide arrow = signal group or main data flow, thin line = single signal, dashed line = control gating.&#xa;&#xa;RTL: StoreController.sv, build 3C8G — FSM sv:190, config regs sv:191-193 and 196-204, counters sv:194-195 and 205-208, DMA request sv:513-527, cmd_q sv:390, cmd_tracker sv:500.&#xa;Notes: IDLE / WAIT_FIRST_BEAT / SWEEP_LINEAR / SWEEP_POOL are document names for control_state = 00 / 01 / 10 / 11; the netlist holds only the encoding.&#xa;io_dma_resp carries valid only, no byte count. io_dma_req_bits_status_* passes straight through cmd_q. store_en and dst_is_spad come from the counters and decoder, not the FSM.&#xa;event_signal_13 = |pool_stride, sourced from Config Registers rather than the FSM (sv:531)." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#666666;strokeWidth=1;fontSize=12;fontStyle=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=24;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="371" y="1120" width="1180" height="180" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

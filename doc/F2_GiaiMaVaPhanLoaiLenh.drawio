@@ -1,0 +1,566 @@
+<mxfile host="65bd71144e" pages="7">
+    <diagram name="F2 - Giai ma va phan loai lenh" id="page1">
+        <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1000" pageHeight="1015" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="f2_title" value="SƠ ĐỒ F2 — GIẢI MÃ VÀ PHÂN LOẠI LỆNH" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="920" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_start" value="BẮT ĐẦU" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="275" y="73" width="150" height="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_read" value="Đọc ở đầu hàng đợi:&#xa;funct , rs1[1:0]" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="150" y="142" width="400" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_dcfg" value="funct = 0x00&#xa;và rs1[1:0] = 2 ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="258" width="200" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_cfg" value="Lệnh&amp;nbsp;CONFIG&lt;br&gt;(DoConfig = 1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="268" width="260" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_f3" value="Nạp thanh ghi&#xa;cấu hình  (F3)" style="shape=process;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;size=0;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="378" width="260" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_r1" value="↺&#xa;IDLE" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="907" y="383" width="64" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_dspad" value="funct = 0x17 ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="398" width="200" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_spad" value="MVOUT → scratchpad&#xa;(dst_is_spad = 1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="530" width="240" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_dram" value="MVOUT → bộ nhớ ngoài&#xa;(dst_is_spad = 0)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="530" width="240" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_fields" value="Bóc tham số từ rs1 / rs2:&#xa;địa chỉ nền, số hàng, số cột,&#xa;cờ địa chỉ cục bộ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="650" width="400" height="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_f45" value="Khởi động chuỗi yêu cầu DMA  (F4, F5)" style="shape=process;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;size=0;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="772" width="400" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_end" value="→ Thi hành lệnh" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="870" width="220" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2_note" value="Phần cứng chỉ so sánh funct với ĐÚNG HAI giá trị: 0x00 và 0x17; mọi giá trị funct khác đều rơi vào nhánh MVOUT → bộ nhớ ngoài.  Điều kiện cấu hình còn đòi thêm rs1[1:0] = 2 — nếu funct = 0x00 nhưng rs1[1:0] ≠ 2 thì lệnh bị xử lý như một lệnh MVOUT.  Hai nhánh MVOUT khác nhau ở công thức địa chỉ: nhánh scratchpad lấy bước nhảy từ rs1[63:32], nhánh còn lại lấy từ thanh ghi stride đã cấu hình (xem F5)." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="940" width="920" height="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_1" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_start" target="f2_read" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_2" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_read" target="f2_dcfg" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_3" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="f2_dcfg" target="f2_cfg" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_4" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_cfg" target="f2_f3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_5" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="f2_f3" target="f2_r1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_6" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_dcfg" target="f2_dspad" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_7" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_dspad" target="f2_spad" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_8" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_dspad" target="f2_dram" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_9" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_spad" target="f2_fields" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_10" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_dram" target="f2_fields" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_11" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_fields" target="f2_f45" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_1_12" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f2_f45" target="f2_end" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 2 - Theo chan mot lenh cau hinh" id="page2">
+        <mxGraphModel dx="1026" dy="1036" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="960" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s2_title" value="SƠ ĐỒ F2.2 — THEO CHÂN MỘT LỆNH CẤU HÌNH" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="18" width="920" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_start" value="BẮT ĐẦU&#xa;(khối đang RẢNH)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="66" width="300" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_read" value="Đọc ở đầu hàng đợi:&#xa;funct , rs1 , rs2" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="148" width="400" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b1" value="Bước 1 — Phân loại&#xa;DoConfig = 1 , dst_is_spad = 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="254" width="320" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b2a" value="Bước 2a&#xa;Không xin ô theo dõi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="254" width="260" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b2b" value="Bước 2b&#xa;Không phát yêu cầu DMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="254" width="260" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_norob" value="Không báo hoàn tất về ROB" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="59" y="372" width="221" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b3" value="Bước 3 — Nạp thanh ghi cấu hình  (F3)&#xa;4 nhóm độc lập, có thể cùng kích hoạt" style="shape=process;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;size=0;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="380" width="420" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b4" value="Bước 4 — FSM đứng yên&#xa;trạng thái giữ nguyên: RẢNH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="494" width="420" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_b5" value="Bước 5 — Nhả lệnh khỏi hàng đợi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="608" width="420" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_end" value="KẾT THÚC — trọn vẹn trong 1 CHU KỲ" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="706" width="400" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_idle" value="↺&#xa;IDLE" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="756" y="704" width="70" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2_note" value="Năm bước trên xảy ra trong CÙNG MỘT chu kỳ; thứ tự chỉ phản ánh quan hệ phụ thuộc tổ hợp, không phải năm chu kỳ liên tiếp.  Bước 4 được viết trong RTL bằng một nhánh có THÂN RỖNG: nhờ rơi vào nhánh rỗng mà phép gán trạng thái ở nhánh sau bị bỏ qua, nên trạng thái giữ nguyên giá trị RẢNH.  Vì bước 2a không cấp ô theo dõi nên lệnh cấu hình KHÔNG BAO GIỜ sinh sự kiện hoàn tất — testbench chờ tín hiệu hoàn tất cho lệnh cấu hình sẽ treo vĩnh viễn." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="800" width="920" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e1" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_start" target="s2_read" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e2" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_read" target="s2_b1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e3" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s2_b1" target="s2_b2a" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e4" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s2_b1" target="s2_b2b" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e5" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_b2a" target="s2_norob" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e6" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_b1" target="s2_b3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e7" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_b3" target="s2_b4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e8" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_b4" target="s2_b5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e9" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s2_b5" target="s2_end" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page2_e10" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s2_end" target="s2_idle" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 3 - Theo chan mot lenh mvout" id="page3">
+        <mxGraphModel dx="1266" dy="1036" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1180" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s3_title" value="SƠ ĐỒ F2.3 — THEO CHÂN MỘT LỆNH MVOUT" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="18" width="920" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_start" value="BẮT ĐẦU&#xa;khối RẢNH , DoConfig = 0" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="330" y="66" width="340" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_b1" value="Bước 1 — Xin ô theo dõi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="150" width="400" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_d1" value="Ô theo dõi&#xa;còn trống ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="244" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_wait" value="Lệnh nằm yên&#xa;ở đầu hàng đợi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="262" width="250" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_ell" value="↺" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="803" y="370" width="64" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_b2" value="Bước 2 — Phát beat đầu tiên" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="390" width="400" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_b3" value="Bước 3 — Rời trạng thái RẢNH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="484" width="400" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_d2" value="Kênh DMA đã nhận&#xa;beat đầu ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="578" width="240" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_sw" value="Trạng thái →&#xa;pha QUÉT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="596" width="250" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_rt" value="Trạng thái → CHỜ&#xa;phát lại beat đầu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="596" width="250" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_b4" value="Bước 4 — GIỮ lệnh ở đầu hàng đợi&#xa;(không nhả, vì tham số vẫn đang được đọc)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="724" width="440" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_b5" value="Bước 5 — Mỗi beat đọc lại dst_is_spad&#xa;để chọn công thức địa chỉ đích" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="838" width="440" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_end" value="→ Thi hành lệnh  (F4 , F5)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="952" width="360" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3_note" value="Bất đối xứng cố ý giữa bước 1 và bước 2: tín hiệu xin ô KHÔNG xét kênh DMA, còn tín hiệu phát yêu cầu DMA thì CÓ xét ô theo dõi. Vì vậy ô vẫn được cấp ngay cả khi kênh DMA chưa nhận, và máy trạng thái sang pha CHỜ để phát lại beat đầu.  Từ bước 3 trở đi, DoConfig không còn được đọc tới; chỉ dst_is_spad còn được tra cứu, ở mọi beat." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="1046" width="920" height="84" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e1" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_start" target="s3_b1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e2" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_b1" target="s3_d1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e3" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s3_d1" target="s3_wait" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e4" value="chờ chu kỳ sau" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_wait" target="s3_ell" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e5" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_d1" target="s3_b2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e6" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_b2" target="s3_b3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e7" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_b3" target="s3_d2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e8" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s3_d2" target="s3_sw" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e9" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s3_d2" target="s3_rt" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e10" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s3_sw" target="s3_b4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e11" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s3_rt" target="s3_b4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e12" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_b4" target="s3_b5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page3_e13" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s3_b5" target="s3_end" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 4 - Phan loai theo phan bu va rui ro" id="page4">
+        <mxGraphModel dx="1266" dy="1036" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1120" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s4_title" value="SƠ ĐỒ F2.4 — PHÂN LOẠI THEO PHẦN BÙ VÀ RỦI RO ĐI KÈM" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="18" width="1120" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_start" value="Lệnh bất kỳ được trình tới khối" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="66" width="360" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_d0" value="Hàng đợi&#xa;còn chỗ ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="146" width="280" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_back" value="↺&#xa;chờ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="165" width="70" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_enq" value="Nạp vào hàng đợi&#xa;KHÔNG lọc funct , KHÔNG lọc rs1[1:0]" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="278" width="440" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_d1" value="funct = 0x00&#xa;và rs1[1:0] = 2 ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="392" width="280" height="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_cfg" value="Lệnh CẤU HÌNH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="142" y="410" width="218" height="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_cfgend" value="Nạp thanh ghi , xong 1 chu kỳ" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="101" y="531" width="300" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_mv" value="Thi hành như MVOUT&#xa;TẤT CẢ phần còn lại" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="546" width="340" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_d2" value="Thực chất lệnh đó là gì ?&#xa;(phần cứng KHÔNG kiểm tra)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="439" y="662" width="323" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_ok" value="Thi hành đúng" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="941" y="692" width="189" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_bad" value="Bóc tham số theo bản đồ bit MVOUT&#xa;trong khi phần mềm điền theo bản đồ bit CẤU HÌNH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="822" width="520" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_badend" value="Địa chỉ , số hàng , số cột vô nghĩa&#xa;KHÔNG có tín hiệu lỗi nào" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="932" width="400" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4_note" value="Khối chỉ nhận diện tường minh MỘT loại lệnh; mọi thứ còn lại rơi vào loại kia — đó là phân loại theo phần bù. Cách này rất tiết kiệm phần cứng nhưng đặt ra một giả định ngầm: tầng phát lệnh phía trên đã lọc và chỉ định tuyến lệnh nhóm store xuống đây.  Ba đường dẫn tới lệnh sai loại: lỗi phần mềm điền sai hằng số mã loại; mở rộng thêm loại lệnh mới mà quên cập nhật định tuyến; kịch bản kích thích âm khi kiểm chứng.  Người thiết kế ĐÃ dự định một assertion kiểm tra trường mã loại, nhưng điều kiện sinh ra lại so sánh rs1[1:0] với chính nó nên assertion vĩnh viễn không kích hoạt: lớp bảo vệ được dự định nhưng trên thực tế không tồn tại." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="1010" width="1120" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e1" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_start" target="s4_d0" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e2" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s4_d0" target="s4_back" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e3" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_d0" target="s4_enq" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e4" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_enq" target="s4_d1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e5" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s4_d1" target="s4_cfg" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e6" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_cfg" target="s4_cfgend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e7" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_d1" target="s4_mv" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e8" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_mv" target="s4_d2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e9" value="mvout hợp lệ" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s4_d2" target="s4_ok" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page4_e10" value="lệnh sai loại" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_d2" target="s4_bad" edge="1">
+                    <mxGeometry x="-0.3086" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="601" y="802"/>
+                            <mxPoint x="600" y="802"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="page4_e11" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s4_bad" target="s4_badend" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 5 - Nhanh scratchpad va to hop hong" id="page5">
+        <mxGraphModel dx="1266" dy="1036" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1160" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s5_title" value="SƠ ĐỒ F2.5 — NHÁNH SCRATCHPAD: BA KHÁC BIỆT VÀ MỘT TỔ HỢP HỎNG" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="18" width="1120" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_start" value="Tính địa chỉ đích cho một beat" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="66" width="360" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_d1" value="dst_is_spad ?&#xa;( funct = 0x17 )" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="146" width="280" height="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_d2" value="Đang pooling&#xa;hoặc quét 1-D ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="146" width="300" height="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_A" value="NHÁNH A&#xa;nền = rs1[31:0]  (32 bit)&#xa;bước nhảy = rs1[63:32] , lấy từ lệnh" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="280" width="380" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_B" value="NHÁNH B&#xa;nền = rs1[39:0]&#xa;× stride , theo lưới pooling" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="280" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_C" value="NHÁNH C&#xa;nền = rs1[39:0]  (40 bit)&#xa;bước nhảy = thanh ghi stride" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="280" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_d3" value="Bước pooling ≠ 0 ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="434" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_good" value="Bộ đếm hàng tăng bình thường&#xa;địa chỉ đích tiến đúng từng hàng" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="452" width="400" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_froze" value="Bộ đếm hàng ĐÓNG BĂNG ở 0&#xa;(điều kiện cập nhật đòi bước pooling = 0)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="578" width="400" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_const" value="Địa chỉ đích = rs1[31:0] + 0 × bước nhảy&#xa;→ HẰNG SỐ suốt cả lệnh" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="690" width="400" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_bad" value="Mọi beat ghi vào CÙNG MỘT địa chỉ&#xa;dữ liệu ghi đè lên nhau , chỉ còn beat cuối" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="802" width="440" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_cmp" value="Ba khác biệt giữa NHÁNH A và NHÁNH C&#xa;&#xa;1. Địa chỉ nền: A chỉ 32 bit , C đủ 40 bit&#xa;2. Nguồn bước nhảy: A lấy từ chính lệnh , C lấy từ thanh ghi stride&#xa;3. Lệnh cấu hình đi trước: A không cần , C bắt buộc phải có&#xa;&#xa;Hệ quả: lát rs1[39:32] mang hai ý nghĩa khác nhau —&#xa;bước nhảy ở nhánh A , địa chỉ nền ở nhánh C" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="578" width="580" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5_note" value="Thứ tự ưu tiên: dst_is_spad nằm ở tầng chọn NGOÀI CÙNG, nên khi funct = 0x17 thì nhánh B và C không bao giờ được chọn, bất kể cấu hình pooling đang bật hay tắt.  Tổ hợp funct = 0x17 kèm pooling rất khó phát hiện: lệnh chạy trót lọt, sinh đủ beat, báo hoàn tất bình thường; đường đọc vẫn đúng, chỉ đường ghi hỏng.  Bước pooling là thanh ghi dính — một lệnh funct = 0x17 phát sau lệnh cấu hình từng bật pooling sẽ KẾ THỪA trạng thái đó dù bản thân nó không khai báo gì. Không có assertion nào chặn tổ hợp này." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="900" width="1120" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e1" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_d1" target="s5_A" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e2" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_start" target="s5_d1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e3" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s5_d1" target="s5_d2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e4" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_d2" target="s5_B" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e5" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_d2" target="s5_C" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e6" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_A" target="s5_d3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e7" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s5_d3" target="s5_good" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e8" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_d3" target="s5_froze" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e9" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_froze" target="s5_const" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page5_e10" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s5_const" target="s5_bad" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 6 - Vi tri trong cay uu tien" id="page6">
+        <mxGraphModel dx="1003" dy="829" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="780" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s6_title" value="SƠ ĐỒ F2.6 — VỊ TRÍ CỦA dst_is_spad TRONG CÂY ƯU TIÊN" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="18" width="1000" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_start" value="BẮT ĐẦU&#xa;tính io_dma_req_bits_vaddr cho 1 beat" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="74" width="280" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_d1" value="dst_is_spad ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="148" width="200" height="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_A" value="NHÁNH A&#xa;rs1[31:0] + row_counter × rs1[63:32]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="154" width="300" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_d2" value="pool_stride ≠ 0&#xa;hoặc mvout_1d_enabled ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="276" width="200" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_B" value="NHÁNH B&#xa;rs1[39:0] + (porow_counter × pool_out_dim&#xa;+ pocol_counter) × stride" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="282" width="300" height="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_C" value="NHÁNH C&#xa;rs1[39:0] + row_counter × stride" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="412" width="320" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_end" value="→ io_dma_req_bits_vaddr" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="552" width="280" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6_note" value="dst_is_spad nằm ở TẦNG NGOÀI CÙNG của cây quyết định — khi funct = 0x17 thì nhánh B và nhánh C KHÔNG BAO GIỜ được chọn, bất kể pool_stride hay mvout_1d_enabled đang bật hay tắt.  row_counter , porow_counter , pocol_counter là các bộ đếm quét (reg); pool_out_dim và stride là thanh ghi cấu hình nạp từ lệnh CONFIG trước đó (xem F3).  mvout_1d_enabled = (pool_size ≠ 0) VÀ (pool_stride = 0)." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="630" width="1000" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e1" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s6_start" target="s6_d1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e2" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s6_d1" target="s6_A" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e3" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s6_d1" target="s6_d2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e4" value="Có" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s6_d2" target="s6_B" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e5" value="Không" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s6_d2" target="s6_C" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e6" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="s6_C" target="s6_end" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="page6_e7" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s6_A" target="s6_end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1060" y="192"/>
+                            <mxPoint x="1060" y="576"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="page6_e8" value="" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.5;fontSize=16;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;fontColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="s6_B" target="s6_end" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1040" y="326"/>
+                            <mxPoint x="1040" y="576"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="F2 Sheet 7 - Truong bit chong lan" id="page7">
+        <mxGraphModel dx="1003" dy="829" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="560" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="s7_title" value="SƠ ĐỒ F2.7 — TRƯỜNG BIT CHỒNG LẤN GIỮA NHÁNH A VÀ NHÁNH C" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="16" width="1040" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_sub" value="(sơ đồ minh hoạ theo cột — KHÔNG vẽ đúng tỉ lệ số bit thực tế)" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=2;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="46" width="1040" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_hi" value="63" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="80" width="60" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_mid1" value="40" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="456" y="80" width="44" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_mid2" value="39" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="80" width="44" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_mid3" value="32" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="676" y="80" width="44" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_mid4" value="31" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="80" width="44" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_tick_lo" value="0" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="80" width="60" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_rlabel" value="Ranh giới bit" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="100" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_r1" value="63 : 40" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="100" width="300" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_r2" value="39 : 32" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="100" width="220" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_r3" value="31 : 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="100" width="340" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_alabel" value="NHÁNH A&#xa;(rs1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="160" width="160" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_a_stride" value="bước nhảy&#xa;rs1[63:32]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#333333;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="160" width="520" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_a_base" value="địa chỉ nền&#xa;rs1[31:0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="160" width="340" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_clabel" value="NHÁNH C&#xa;(rs1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="280" width="160" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_c_na" value="không tham gia&#xa;rs1[63:40]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#333333;strokeWidth=1.5;fontSize=14;fontStyle=0;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="280" width="300" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_c_base" value="địa chỉ nền&#xa;rs1[39:0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.5;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="280" width="560" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_hilite" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#333333;strokeWidth=3;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="100" width="220" height="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_hitag" value="VÙNG CHỒNG LẤN&#xa;rs1[39:32]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#333333;strokeWidth=1.5;fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="390" width="220" height="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="s7_note" value="Đúng 8 bit rs1[39:32] mang HAI Ý NGHĨA KHÁC NHAU tuỳ nhánh: ở NHÁNH A đó là PHẦN THẤP của bước nhảy (rs1[63:32]); ở NHÁNH C đó là PHẦN CAO của địa chỉ nền (rs1[39:0]).  Cùng một giá trị rs1 đưa cho hai nhánh sẽ cho ra hai địa chỉ nền lệch nhau đúng bằng giá trị của 8 bit này dịch trái 32 vị trí.  Khi viết mô hình tham chiếu, đây là chỗ rất dễ mắc lỗi vì hai nhánh trông giống nhau tới mức người viết dễ dùng chung một hàm tính địa chỉ (xem mục 3.8.2c)." style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#FBFBFB;strokeColor=#999999;strokeWidth=1;fontSize=16;fontStyle=0;align=left;verticalAlign=top;fontFamily=Helvetica;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="450" width="1040" height="96" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

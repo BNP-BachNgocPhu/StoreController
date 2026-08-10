@@ -1,0 +1,397 @@
+<mxfile host="app.diagrams.net" pages="1">
+    <diagram name="So do kien truc tong quat - StoreController" id="sc_arch_ov">
+        <mxGraphModel dx="1242" dy="863" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="SƠ ĐỒ KIẾN TRÚC TỔNG QUÁT — StoreController" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="4" width="900" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="Sáu khối chức năng, cổng vào/ra ngoài module và các đường tín hiệu liên khối (đối chiếu netlist StoreController.sv)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;fontFamily=Helvetica;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="28" width="900" height="16" as="geometry"/>
+                </mxCell>
+                <mxCell id="sc_outer" value="StoreController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#000000;spacingTop=6;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="46" width="1160" height="820" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== CONG VAO NGOAI MODULE (vang - R2) ===== -->
+                <mxCell id="in_clkrst" value="&lt;b&gt;clock &amp;amp; reset&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="70" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_cmd" value="&lt;b&gt;io_cmd_* (từ ReservationStation)&lt;/b&gt;&lt;br&gt;io_cmd_valid&lt;br&gt;io_cmd_bits_cmd_inst_{funct[6:0], rs1[4:0], rs2[4:0], xd, xs1, xs2, rd[4:0], opcode[6:0]}&lt;br&gt;io_cmd_bits_cmd_rs1[63:0], io_cmd_bits_cmd_rs2[63:0]&lt;br&gt;io_cmd_bits_cmd_status_* (37 tín hiệu, 105 bit)&lt;br&gt;io_cmd_bits_rob_id_bits[5:0]&lt;br&gt;io_cmd_bits_from_matmul_fsm, io_cmd_bits_from_conv_fsm" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;fontFamily=Helvetica;align=left;spacingLeft=4;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="150" width="200" height="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_dmaresp" value="&lt;b&gt;io_dma_resp_valid&lt;/b&gt;&lt;br&gt;(từ DMA engine)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="345" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_compready" value="&lt;b&gt;io_completed_ready&lt;/b&gt;&lt;br&gt;(từ ReservationStation — :173)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="405" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="in_dmareqrdy" value="&lt;b&gt;io_dma_req_ready&lt;/b&gt;&lt;br&gt;(từ DMA engine — :119)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="485" width="200" height="50" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== SAU KHOI NOI BO (R1) ===== -->
+                <mxCell id="inq" value="&lt;b&gt;Khối 6 — Input Queue&lt;/b&gt;&lt;br&gt;Queue2_GemminiCmd (sâu 2)&lt;br&gt;+ ram_2x274 (RAM leaf, 2 x 274 bit)&lt;br&gt;instance: cmd_q" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="90" width="230" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="decode" value="&lt;b&gt;Khối 1 — Command Decode &amp;amp; Classify&lt;/b&gt;&lt;br&gt;dst_is_spad = funct==7'h17 (:220)&lt;br&gt;DoConfig = funct==7'h0 &amp;amp; cmd_rs1[1:0]==2'h2 (:225)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="660" y="90" width="250" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="cfg" value="&lt;b&gt;Khối 2 — Config cache&lt;/b&gt;&lt;br&gt;12 thanh ghi: stride[39:0], activation[2:0],&lt;br&gt;acc_scale[35:0], pool_stride[1:0], pool_size[1:0],&lt;br&gt;pool_out_dim[7:0], pool_porows[7:0], pool_pocols[7:0],&lt;br&gt;pool_orows[7:0], pool_ocols[7:0], pool_upad[1:0],&lt;br&gt;pool_lpad[1:0]&lt;br&gt;chốt khi control_state==2'h0 &amp;amp; io_deq_valid &amp;amp; DoConfig (:309);&lt;br&gt;acc_scale cần thêm cmd_rs2[63:32] != 32'hFFFFFFFF (:315);&lt;br&gt;nhóm pool có điều kiện con (:321, :326)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;fontSize=9;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="240" width="250" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="fsm" value="&lt;b&gt;Khối 3 — Control FSM&lt;/b&gt;&lt;br&gt;control_state[1:0] = 00 IDLE / 01 WAIT_FIRST_BEAT /&lt;br&gt;10 SWEEP_LINEAR / 11 SWEEP_POOL&lt;br&gt;&lt;i&gt;(tên trạng thái do tài liệu đặt; netlist chỉ mã hoá 2 bit — :190)&lt;/i&gt;&lt;br&gt;6 bộ đếm quét:&lt;br&gt;row_counter[11:0], block_counter[7:0] (mvout tuyến tính)&lt;br&gt;porow_counter[7:0], pocol_counter[7:0] (pooling + mvout 1-D)&lt;br&gt;wrow_counter[1:0], wcol_counter[1:0] (pooling)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="240" width="250" height="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="dmagen" value="&lt;b&gt;Khối 4 — DMA Request Generation&lt;/b&gt;&lt;br&gt;tính vaddr[39:0] / laddr_* / len[15:0] / block[7:0] /&lt;br&gt;acc_act[2:0] / acc_scale[35:0] / pool_en / store_en&lt;br&gt;cho mỗi beat;&lt;br&gt;tính io_alloc_bits_bytes_to_read[13:0] khi cấp phát;&lt;br&gt;io_dma_req_valid (:229)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1000" y="240" width="260" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="tracker" value="&lt;b&gt;Khối 5 — DMACommandTracker&lt;/b&gt;&lt;br&gt;instance: cmd_tracker (1 slot)&lt;br&gt;cmds_0_valid / cmds_0_tag_rob_id[5:0] / cmds_0_bytes_left[13:0]&lt;br&gt;bytes_left -= 14'h1 mỗi io_request_returned_valid&lt;br&gt;io_cmd_completed_valid = cmds_0_valid &amp;amp; bytes_left==14'h0&lt;br&gt;io_alloc_ready = ~cmds_0_valid (DMACommandTracker_1.sv:131)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="540" width="260" height="150" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== CONG RA NGOAI MODULE (R3) ===== -->
+                <mxCell id="out_cmdready" value="&lt;b&gt;io_cmd_ready&lt;/b&gt;&lt;br&gt;(áp lực ngược → ReservationStation)&lt;br&gt;nguồn duy nhất: Khối 6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1560" y="80" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_dmareq" value="&lt;b&gt;io_dma_req_* → DMA engine&lt;/b&gt;&lt;br&gt;&lt;i&gt;ba khối cùng lái: Khối 4 + Khối 6 + Khối 1&lt;/i&gt;&lt;br&gt;Khối 4: *valid, *bits_vaddr[39:0], *bits_laddr_{is_acc_addr, accumulate, read_full_acc_row, garbage[11:0], garbage_bit, data[12:0]}, *bits_acc_act[2:0], *bits_acc_scale[35:0], *bits_len[15:0], *bits_block[7:0], *bits_pool_en, *bits_store_en&lt;br&gt;Khối 6: *bits_status_* (37 tín hiệu, 105 bit — :458-494)&lt;br&gt;Khối 1: *bits_dest = dst_is_spad (:521)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=9;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1560" y="155" width="220" height="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_completed" value="&lt;b&gt;io_completed_*&lt;/b&gt;&lt;br&gt;(*valid, *bits[5:0] = rob_id)&lt;br&gt;→ ReservationStation&lt;br&gt;nguồn duy nhất: Khối 5 (:509-510)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1560" y="380" width="220" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_busy" value="&lt;b&gt;io_busy&lt;/b&gt; (:528)&lt;br&gt;&lt;i&gt;hai khối cùng lái:&lt;/i&gt;&lt;br&gt;Khối 6 (io_deq_valid) |&lt;br&gt;Khối 5 (cmd_tracker.io_busy)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1560" y="475" width="220" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="out_cnt" value="&lt;b&gt;io_counter_event_signal_11..14&lt;/b&gt;&lt;br&gt;&lt;i&gt;bốn khối cùng lái:&lt;/i&gt;&lt;br&gt;_11, _12 ← Khối 3 (:529, :530)&lt;br&gt;_13 ← Khối 2 (:531)&lt;br&gt;_14 ← Khối 4 (:532)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1560" y="565" width="220" height="95" as="geometry"/>
+                </mxCell>
+
+                <!-- ===== EDGE: cong vao ngoai module (vang) ===== -->
+                <mxCell id="e_clk" value="clock, reset&lt;br&gt;(cmd_q, cmd_tracker và toàn bộ thanh ghi Khối 2/Khối 3)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.03;entryDx=0;entryDy=0;align=left;" parent="1" source="in_clkrst" target="sc_outer" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="320" y="90"/>
+                            <mxPoint x="320" y="71"/>
+                        </Array>
+                        <mxPoint x="-24" y="-28" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_cmd_inq" value="io_cmd_valid, io_cmd_bits_*&lt;br&gt;(50 cổng, 273 bit)&lt;br&gt;+ io_enq_bits_rob_id_valid = 1'h1&lt;br&gt;→ 274 bit lưu trong RAM&lt;br&gt;(:394, :442; ram_2x274.sv:14)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d6b656;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;align=center;" parent="1" source="in_cmd" target="inq" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="355" y="185"/>
+                            <mxPoint x="355" y="135"/>
+                        </Array>
+                        <mxPoint x="0" y="-52" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dmaresp_tracker" value="io_dma_resp_valid → cmd_tracker.io_request_returned_valid (:507)&lt;br&gt;giảm bytes_left (DMACommandTracker_1.sv:107)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d6b656;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="in_dmaresp" target="tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="330" y="365"/>
+                            <mxPoint x="330" y="592"/>
+                        </Array>
+                        <mxPoint x="60" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_compready_tracker" value="io_completed_ready → cmd_tracker.io_cmd_completed_ready (:508)&lt;br&gt;giải phóng slot cmds_0_valid (DMACommandTracker_1.sv:103)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d6b656;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="in_compready" target="tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="318" y="430"/>
+                            <mxPoint x="318" y="652"/>
+                        </Array>
+                        <mxPoint x="60" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dmareqrdy_dmagen" value="io_dma_req_ready → điều kiện bắt tay _last_row_T_30 = io_dma_req_ready &amp;amp; io_dma_req_valid (:238)&lt;br&gt;và io_counter_event_signal_14 = io_dma_req_valid &amp;amp; ~io_dma_req_ready (:532)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d6b656;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.9;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="in_dmareqrdy" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="308" y="510"/>
+                            <mxPoint x="308" y="730"/>
+                            <mxPoint x="1330" y="730"/>
+                            <mxPoint x="1330" y="375"/>
+                        </Array>
+                        <mxPoint x="-330" y="-16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 6 Input Queue (xanh duong) ===== -->
+                <mxCell id="e_inq_decode" value="io_deq_bits_cmd_inst_funct[6:0],&lt;br&gt;io_deq_bits_cmd_rs1[63:0]" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;align=center;" parent="1" source="inq" target="decode" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="0" y="-20" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_cmdready" value="io_cmd_ready = cmd_q.io_enq_ready = ~full (hàng đợi 2 mục chưa đầy) — :393, Queue2_GemminiCmd.sv:224" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="out_cmdready" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="460" y="58"/>
+                            <mxPoint x="1540" y="58"/>
+                            <mxPoint x="1540" y="107"/>
+                        </Array>
+                        <mxPoint x="-250" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_busy" value="io_deq_valid (thành phần thứ nhất của io_busy — :528)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.55;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="out_busy" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="506" y="70"/>
+                            <mxPoint x="1830" y="70"/>
+                            <mxPoint x="1830" y="499"/>
+                        </Array>
+                        <mxPoint x="-600" y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_status" value="io_deq_bits_cmd_status_* → io_dma_req_bits_status_* (37 tín hiệu, 105 bit, đi thẳng — :458-494)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="out_dmareq" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="541" y="82"/>
+                            <mxPoint x="1530" y="82"/>
+                            <mxPoint x="1530" y="186"/>
+                        </Array>
+                        <mxPoint x="-260" y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_cfg" value="io_deq_valid (điều kiện chốt — :309),&lt;br&gt;io_deq_bits_cmd_rs1[63:0],&lt;br&gt;io_deq_bits_cmd_rs2[63:0]&lt;br&gt;(dữ liệu chốt 12 thanh ghi — :310-330)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.14;entryY=0;entryDx=0;entryDy=0;align=center;" parent="1" source="inq" target="cfg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-96" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_fsm" value="io_deq_valid → điều kiện cmd_tracker_io_alloc_valid (:237)&lt;br&gt;và điều kiện giữ IDLE (:305)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.12;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="fsm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="645" y="171"/>
+                            <mxPoint x="645" y="261"/>
+                        </Array>
+                        <mxPoint x="150" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_dmagen" value="io_deq_valid (điều kiện io_dma_req_valid — :229), io_deq_bits_cmd_rs1[63:0], io_deq_bits_cmd_rs2[63:0]&lt;br&gt;→ vaddr, laddr, len, blocks, bytes_to_read (:221-222, :232, :235, :269, :506, :514-520, :524)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="587" y="192"/>
+                            <mxPoint x="1156" y="192"/>
+                        </Array>
+                        <mxPoint x="-40" y="-18" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_inq_tracker" value="io_deq_bits_rob_id_bits[5:0] → cmd_tracker.io_alloc_bits_tag_rob_id[5:0] (:505)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="inq" target="tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="368" y="171"/>
+                            <mxPoint x="368" y="565"/>
+                        </Array>
+                        <mxPoint x="80" y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 1 Command Decode &amp; Classify ===== -->
+                <mxCell id="e_dec_cfg" value="DoConfig (kích hoạt chốt cấu hình)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#10739e;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="decode" target="cfg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="735" y="205"/>
+                            <mxPoint x="555" y="205"/>
+                        </Array>
+                        <mxPoint x="-10" y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dec_fsm" value="DoConfig&lt;br&gt;(:237, :305)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#10739e;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.64;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="decode" target="fsm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="42" y="10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dec_dmagen" value="dst_is_spad (funct==7'h17 — :220, :514, :521),&lt;br&gt;DoConfig (chặn io_dma_req_valid — :229)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#10739e;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="decode" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1026" y="166"/>
+                        </Array>
+                        <mxPoint x="112" y="40" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 2 Config cache ===== -->
+                <mxCell id="e_cfg_fsm" value="pool_stride[1:0], pool_size[1:0],&lt;br&gt;pool_porows[7:0], pool_pocols[7:0],&lt;br&gt;pool_orows[7:0], pool_ocols[7:0]" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#36393d;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;align=center;" parent="1" source="cfg" target="fsm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="0" y="-30" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_cfg_dmagen" value="stride[39:0], activation[2:0], acc_scale[35:0], pool_stride[1:0], pool_size[1:0], pool_upad[1:0], pool_lpad[1:0],&lt;br&gt;pool_out_dim[7:0], pool_porows[7:0], pool_pocols[7:0], pool_orows[7:0], pool_ocols[7:0] — đủ 12 thanh ghi" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#36393d;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="cfg" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="580" y="478"/>
+                            <mxPoint x="1052" y="478"/>
+                        </Array>
+                        <mxPoint x="-20" y="16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_cfg_cnt" value="io_counter_event_signal_13 = |pool_stride (:531)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#36393d;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;align=left;jumpStyle=arc;jumpSize=6;" parent="1" source="cfg" target="out_cnt" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="505" y="710"/>
+                            <mxPoint x="1480" y="710"/>
+                            <mxPoint x="1480" y="636"/>
+                        </Array>
+                        <mxPoint x="-300" y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 3 Control FSM ===== -->
+                <mxCell id="e_fsm_inq" value="io_deq_ready (:446)&lt;br&gt;ở IDLE = io_deq_valid &amp;amp; DoConfig;&lt;br&gt;ở trạng thái quét = điều kiện kết thúc lệnh" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.15;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="fsm" target="inq" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-30" y="-26" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_fsm_cfg" value="control_state[1:0] == 2'h0&lt;br&gt;(điều kiện chốt — :309, :315, :321, :326)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.61;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="fsm" target="cfg" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-30" y="-22" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_fsm_dmagen" value="control_state[1:0], row_counter[11:0], block_counter[7:0],&lt;br&gt;porow_counter[7:0], pocol_counter[7:0],&lt;br&gt;wrow_counter[1:0], wcol_counter[1:0]" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.29;entryDx=0;entryDy=0;align=center;" parent="1" source="fsm" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="0" y="-32" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_fsm_tracker" value="cmd_tracker_io_alloc_valid&lt;br&gt;= ~(|control_state) &amp;amp; io_deq_valid &amp;amp; ~DoConfig&lt;br&gt;(:237, :504)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="fsm" target="tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-116" y="-4" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_fsm_cnt" value="io_counter_event_signal_11 = control_state==2'h1 (:529),&lt;br&gt;io_counter_event_signal_12 = control_state ∈ {2'h2, 2'h3} (:530)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#d79b00;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="fsm" target="out_cnt" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="925" y="432"/>
+                            <mxPoint x="1470" y="432"/>
+                            <mxPoint x="1470" y="584"/>
+                        </Array>
+                        <mxPoint x="-120" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 4 DMA Request Generation ===== -->
+                <mxCell id="e_dmagen_fsm" value="io_dma_req_ready &amp;amp; io_dma_req_valid (:238)&lt;br&gt;→ chuyển control_state, tăng bộ đếm" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.77;entryDx=0;entryDy=0;align=center;" parent="1" source="dmagen" target="fsm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="0" y="30" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dmagen_tracker" value="io_alloc_bits_bytes_to_read[13:0] (:506)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="dmagen" target="tracker" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1130" y="455"/>
+                            <mxPoint x="921" y="455"/>
+                        </Array>
+                        <mxPoint x="90" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dmagen_out" value="io_dma_req_valid, io_dma_req_bits_*&lt;br&gt;(trừ *_bits_status_* và *_bits_dest)&lt;br&gt;:513-520, :522-527" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.55;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="dmagen" target="out_dmareq" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1410" y="285"/>
+                            <mxPoint x="1410" y="268"/>
+                        </Array>
+                        <mxPoint x="-20" y="-30" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_dmagen_cnt" value="io_counter_event_signal_14&lt;br&gt;= io_dma_req_valid &amp;amp; ~io_dma_req_ready (:532)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#9673a6;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="dmagen" target="out_cnt" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1495" y="345"/>
+                            <mxPoint x="1495" y="608"/>
+                        </Array>
+                        <mxPoint x="-160" y="-50" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== EDGE: Khoi 5 DMACommandTracker ===== -->
+                <mxCell id="e_tracker_fsm" value="io_alloc_ready = ~cmds_0_valid&lt;br&gt;(chặn rời IDLE — :305)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.15;exitY=0;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="tracker" target="fsm" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-96" y="26" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_tracker_dmagen" value="io_alloc_ready&lt;br&gt;(điều kiện io_dma_req_valid ở IDLE — :229)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="tracker" target="dmagen" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="947" y="512"/>
+                            <mxPoint x="1039" y="512"/>
+                        </Array>
+                        <mxPoint x="130" y="14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_tracker_completed" value="io_cmd_completed_valid,&lt;br&gt;io_cmd_completed_bits_tag_rob_id[5:0]&lt;br&gt;(:509-510)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="tracker" target="out_completed" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1290" y="585"/>
+                            <mxPoint x="1290" y="410"/>
+                        </Array>
+                        <mxPoint x="-120" y="-26" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_tracker_busy" value="cmd_tracker.io_busy = cmds_0_valid&lt;br&gt;(thành phần thứ hai của io_busy — :528)" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeColor=#82b366;strokeWidth=1.5;fontSize=9;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;align=center;jumpStyle=arc;jumpSize=6;" parent="1" source="tracker" target="out_busy" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1310" y="630"/>
+                            <mxPoint x="1310" y="517"/>
+                        </Array>
+                        <mxPoint x="-130" y="24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- ===== CHU GIAI (duoi khung StoreController) ===== -->
+                <mxCell id="lg_title" value="&lt;b&gt;CHÚ GIẢI MÀU&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="900" width="300" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_port_in" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="928" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_port_in" value="Vàng = cổng VÀO ngoài module (clock, reset, io_cmd_*, io_dma_resp_valid, io_dma_req_ready, io_completed_ready). Vàng không dùng cho cổng ra." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="926" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_inq" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="954" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_inq" value="Xanh dương = Khối 6 Input Queue (Queue2_GemminiCmd + ram_2x274)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="952" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_dec" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="980" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_dec" value="Xanh nhạt = Khối 1 Command Decode &amp;amp; Classify" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="978" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_cfg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1006" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_cfg" value="Lục nhạt = Khối 2 Config cache" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="1004" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_fsm" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1032" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_fsm" value="Cam = Khối 3 Control FSM (control_state[1:0] + 6 bộ đếm quét)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="1030" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_dmagen" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1058" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_dmagen" value="Tím = Khối 4 DMA Request Generation" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="1056" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_tracker" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1084" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_tracker" value="Xanh lá = Khối 5 DMACommandTracker" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="1082" width="800" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_gray" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1110" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_gray" value="Xám trung tính = cổng RA có từ hai khối nội bộ trở lên cùng lái (io_dma_req_*, io_busy, io_counter_event_signal_11..14);&lt;br&gt;nhãn hộp ghi rõ các khối đóng góp, mỗi mũi tên vào vẫn giữ đúng màu khối nguồn." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="136" y="1104" width="800" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_note" value="&lt;b&gt;Quy tắc cổng ra:&lt;/b&gt; cổng ra do đúng MỘT khối nội bộ lái thì tô đúng màu khối đó (io_cmd_ready = màu Khối 6, io_completed_* = màu Khối 5); cổng ra do từ HAI khối trở lên cùng lái thì tô xám trung tính và nhãn hộp liệt kê các khối đóng góp. Màu vàng chỉ dành cho cổng VÀO.&lt;br&gt;&lt;b&gt;Quy tắc bus:&lt;/b&gt; màu mũi tên bằng màu viền của khối NGUỒN phát tín hiệu (đồng bộ với sáu sơ đồ khối chức năng sodokhoi_1..6).&lt;br&gt;&lt;b&gt;Ghi chú:&lt;/b&gt; cung tròn trên đường nối là ký hiệu giao cắt không kết nối. Mọi trích dẫn dạng &quot;:NNN&quot; đều chỉ số dòng trong StoreController.sv." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=0;fontFamily=Helvetica;fontColor=#333333;fillColor=#f5f5f5;strokeColor=#999999;spacingLeft=8;spacingTop=4;" parent="1" vertex="1">
+                    <mxGeometry x="980" y="900" width="540" height="160" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

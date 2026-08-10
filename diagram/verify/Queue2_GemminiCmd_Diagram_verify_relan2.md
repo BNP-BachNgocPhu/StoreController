@@ -1,0 +1,49 @@
+# Kiểm tra sơ đồ (Lần 2 — độc lập): Queue2_GemminiCmd_Diagram.drawio
+
+**Ngày kiểm:** 2026-08-06
+**RTL đối chiếu:**
+- `document/StoreController/Queue2_GemminiCmd.sv` — đọc toàn bộ 279 dòng: khai báo cổng `io_enq_*`/`io_deq_*` (sv:59-167), thanh ghi `wrap`/`wrap_1`/`maybe_full` (sv:171-173), tổ hợp `ptr_match`/`empty`/`full`/`do_enq`/`do_deq` (sv:174-178), khối `always` cập nhật thanh ghi + reset (sv:179-193), khối khởi tạo random (sv:194-213), instance `ram_ext` (sv:214-223), toàn bộ 51 dòng `assign io_deq_bits_*` (sv:224-276).
+- `document/StoreController/ram_2x274.sv` — đọc toàn bộ 36 dòng: cổng `R0_addr/R0_en/R0_clk/R0_data/W0_addr/W0_en/W0_clk/W0_data` (sv:4-11), mảng `Memory[0:1]` 274-bit (sv:14), khối ghi tuần tự (sv:15-18), khối khởi tạo random mem (sv:19-32), assign đọc tổ hợp (sv:33).
+- Đối chiếu quy ước trang/màu/mũi tên: `loadcontroller/diagram_drawio_prompt.md` (đọc toàn bộ 85 dòng).
+- Đối chiếu tham chiếu màu "peer-distinguishing" (ngoại lệ đã tài liệu hoá): `loadcontroller/Queue8_GemminiCmd_Diagram.drawio` (đọc toàn bộ 153 dòng) — xác nhận `deq_ctrl`/`enq_ptr`/`deq_ptr` cùng cặp fill/stroke với bản Queue2, khớp mô tả trong Legend của chính `Queue2_GemminiCmd_Diagram.drawio`.
+- Không đọc báo cáo lần 1 (`Queue2_GemminiCmd_Diagram_verify.md`) theo đúng yêu cầu — kiểm độc lập từ đầu.
+
+## Tên ↔ nội dung
+
+Tiêu đề "Queue2_GemminiCmd — 2-entry FIFO (274-bit GemminiCmd)" phản ánh đúng RTL: `ram_2x274.sv:14` khai báo `Memory[0:1]` (2 entry) × 274-bit; tổng độ rộng `io_enq_bits_*`/`io_deq_bits_*` cộng dồn (cmd_inst 32b + cmd_rs1 64b + cmd_rs2 64b + cmd_status 105b + rob_id_valid 1b + rob_id_bits 6b + from_matmul_fsm 1b + from_conv_fsm 1b = 274b) khớp `W0_data`/`R0_data` [273:0] tại `sv:222`/`ram_2x274.sv:7`. Sơ đồ vẽ đúng 6 khối chức năng (Enqueue Control, Status Flags, Dequeue Control, Enqueue Pointer(wrap), Dequeue Pointer(wrap_1), ram_2x274) và không vẽ dư thanh ghi nào không có trong RTL. Không phát hiện tín hiệu/thanh ghi bịa.
+
+## Findings (1)
+
+| # | Mức | Loại | Phần tử | Vấn đề | Cách sửa đúng | Xử lý |
+|---|-----|------|---------|--------|----------------|-------|
+| 1 | Minor | arrow-convention | `bus_full`, `bus_do_enq_ptr`, `bus_do_enq_stat`, `bus_enqptr_stat`, `bus_enqptr_ram`, `bus_empty`, `bus_do_deq_ptr`, `bus_do_deq_stat`, `bus_deqptr_stat`, `bus_deqptr_ram` (10 edge) | Theo `diagram_drawio_prompt.md` mục "ARROW CONVENTION": *"Thin orthogonal line (strokeWidth=2) = single signal (valid, ready, 1-bit)"* vs *"flexArrow (width=12–20) = multi-bit bus"*. Cả 10 edge trên đều mang tín hiệu 1-bit theo RTL — `full`/`empty` (sv:175-176), `do_enq`/`do_deq` (sv:177-178), `wrap`/`wrap_1` (reg 1-bit, sv:171-172, không có `[hi:lo]`), `W0_addr`/`R0_addr` (1-bit, `ram_2x274.sv:4,8`) — nhưng lại được vẽ bằng `shape=flexArrow` (kiểu quy ước dành cho bus đa-bit), giống hệt cách các edge tương ứng được vẽ trong `loadcontroller/Queue8_GemminiCmd_Diagram.drawio` — nơi các tín hiệu cùng vị trí thực sự là bus 3-bit (`enq_ptr_value[2:0]`, `W0_addr[2:0]`...). Có vẻ style bị copy nguyên từ sơ đồ Queue8 mà chưa hạ cấp xuống `edgeStyle=orthogonalEdgeStyle` khi bộ đếm co lại còn 1 bit trong Queue2. Đây không phải lỗi sai sự thật (nhãn không ghi khống phạm vi bit nào), chỉ là lệch quy ước độ dày mũi tên. | Đổi style của 10 edge trên từ `shape=flexArrow;...;width=12-25` sang `edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;strokeColor=<màu vai trò cũ>` (giữ nguyên màu/nhãn/nguồn-đích), chỉ giữ `shape=flexArrow` cho 2 edge thực sự đa-bit là `bus_enq_bits_ram` (`W0_data[273:0]`) và `bus_ram_deq_bits` (`R0_data[273:0]`). | CHƯA SỬA — chờ áp dụng |
+
+## Các hạng mục đã kiểm và KHÔNG phát hiện lỗi
+
+**A (rtl-fact)** — Đối chiếu từng cổng/thanh ghi/hằng số:
+- Cổng `clock`/`reset` (sv:60-61), `io_enq_ready`/`io_enq_valid` (sv:62-63), `io_deq_ready`/`io_deq_valid` (sv:115-116) đều có mặt và đúng chiều (input/output) trên sơ đồ.
+- Nhóm `io_enq_bits_*`/`io_deq_bits_*` gộp đúng: `cmd_inst[31:0]` = funct[6:0]+rs2[4:0]+rs1[4:0]+xd+xs1+xs2+rd[4:0]+opcode[6:0] = 32 bit (khớp `W0_data` bit 0-31, sv:222); `cmd_rs1/rs2[63:0]` = bit 32-95 và 96-159; `cmd_status[104:0]` = bit 160-264 (105 bit, đúng tổng các trường status sv:74-110); `rob_id_valid+bits[5:0]` = bit 265 + 266-271 (7 bit, sv:111-112); `from_matmul_fsm`/`from_conv_fsm` = bit 272/273 (sv:113-114, 273-276). Tổng cộng đúng 274 bit — khớp tiêu đề và khớp `ram_2x274.sv` (274-bit word).
+- Thanh ghi `wrap` (sv:171), `wrap_1` (sv:172), `maybe_full` (sv:173) — tên trùng khớp; sơ đồ đặt tên khối "Enqueue Pointer (wrap)"/"Dequeue Pointer (wrap_1)" đúng vai trò (wrap tăng theo `do_enq`, sv:186-187; wrap_1 tăng theo `do_deq`, sv:188-189). `maybe_full` không có hộp riêng nhưng được trích dẫn đúng công thức trong Legend (sv:174-176) và gộp hợp lý vào khối "Status Flags" theo quy tắc "không vẽ 1 hộp cho mỗi reg".
+- `do_enq = ~full & io_enq_valid` (sv:177) và `do_deq = io_deq_ready & ~empty` (sv:178) — nhãn Legend trích đúng dòng.
+- Instance `ram_ext` (`ram_2x274`, sv:214-223): `R0_addr(wrap_1)` sv:215, `R0_en(1'h1)` sv:216, `W0_addr(wrap)` sv:219, `W0_en(do_enq)` sv:220, `W0_data{…}` sv:222 — tất cả khớp edge `bus_deqptr_ram`, `bus_enqptr_ram`, `e_w0en`, `bus_enq_bits_ram` trên sơ đồ.
+- Ghi chú "R0_en tied to constant 1'h1 (sv:216) … R0_data changes combinationally (ram_2x274.sv:33)" khớp `ram_2x274.sv:33`: `assign R0_data = R0_en ? Memory[R0_addr] : 274'bx;` — đúng là tổ hợp, không có thanh ghi trung gian.
+- `io_enq_ready = ~full` (sv:224, nhãn "not full") và `io_deq_valid = ~empty` (sv:225, nhãn "not empty") — đúng.
+- Không có cổng/thanh ghi RTL nào bị bỏ sót; không có tín hiệu bịa (đối chiếu toàn bộ 27 `value="…"` trong file với danh sách cổng/wire/reg thực tế — khớp 100%).
+
+**B (color-block)** — `enq_ctrl` (`#ffe6cc`/`#d79b00`, vai trò tracker/alloc) đúng bảng màu chuẩn; `ram` (`#e1bee7`/`#6a1b9a`, RAM/storage) đúng; `in_clk` (`#f8cecc`/`#b85450`, clk/rst) đúng; `in_enq_valid`/`in_enq_bits` (`#dae8fc`/`#6c8ebf`, cmd bus) đúng; `out_deq_bits` (`#e1bee7`/`#6a1b9a`, RAM/storage vì là dữ liệu đọc ra từ RAM) đúng; `status`/`out_enq_ready`/`out_deq_valid` (`#c8e6c9`/`#2e7d32`, alt của completed/dequeue) khớp bảng màu. 3 khối `deq_ctrl` (`#fff9c4`/`#f57f17`), `enq_ptr` (`#b3e5fc`/`#0277bd`), `deq_ptr` (`#ffccbc`/`#bf360c`) dùng màu ngoài bảng 8 dòng — đã xác minh khớp chính xác (cùng fillColor/strokeColor) với `loadcontroller/Queue8_GemminiCmd_Diagram.drawio` và được Legend của chính trang này ghi rõ là "3 extra peer-distinguishing colors mirrored verbatim from the canonical … reference" → đúng ngoại lệ đã tài liệu hoá, không tính là lỗi.
+
+**C (color-bus)** — Kiểm 18/18 edge: màu bus khớp màu khối nguồn/vai trò tín hiệu (`e_clk`=`#b85450`; `e_enq_valid`=`#6c8ebf`; `bus_full`/`bus_empty`/`e_enq_ready`/`e_deq_valid`=`#2e7d32`; `bus_do_enq_ptr`/`bus_do_enq_stat`/`e_w0en`=`#d79b00`; `bus_enqptr_stat`/`bus_enqptr_ram`=`#0277bd`; `bus_enq_bits_ram`=`#6c8ebf`; `e_deq_ready`=`#f57f17`; `bus_do_deq_ptr`/`bus_do_deq_stat`=`#f57f17`; `bus_deqptr_stat`/`bus_deqptr_ram`=`#bf360c`; `bus_ram_deq_bits`=`#6a1b9a`). Không có edge sai màu theo tín hiệu nó mang. (Riêng độ dày/hình dạng mũi tên của 10 edge có vấn đề — xem finding #1 — không phải lỗi màu.)
+
+**D (xml)** — 37 `mxCell` (35 vertex/edge thực + `id="0"`/`id="1"` chuẩn drawio), không trùng id (kiểm bằng script đối chiếu tập id). 18 edge, toàn bộ đều có cả `source=` và `target=` trỏ tới id có thật (0 edge thiếu đầu nối, xác minh bằng script). Toàn bộ cell có `style=` đều có `fontFamily=Helvetica` (grep xác nhận 0 cell thiếu). Quét chồng lấn hình học thủ công cho toàn bộ 8 hộp bên trong biên (`boundary` 280,70–1420,1030): `enq_ctrl`(320-570,160-290), `status`(690-970,160-290), `deq_ctrl`(1100-1350,160-290), `enq_ptr`(370-620,400-530), `deq_ptr`(1030-1280,400-530), `ram`(370-1290,650-760), `q_legend`(330-1370,780-930) — không có cặp hộp nào giao nhau; 7 hộp cổng vào/ra bên ngoài biên (`in_clk`, `in_deq_ready`, `in_enq_valid`, `in_enq_bits`, `out_deq_valid`, `out_enq_ready`, `out_deq_bits`) cũng không chồng nhau theo trục y. Toàn bộ hộp nằm trong `pageWidth=1700 × pageHeight=1200`.
+
+**E (citation)** — Đếm chuỗi `.scala` trong file: **0 lần xuất hiện**. Toàn bộ trích dẫn dùng đúng định dạng `sv:NN` (nội module `Queue2_GemminiCmd.sv`) hoặc `ram_2x274.sv:NN` (module con) — đúng quy ước dự án (chỉ trích `.sv:LINE`, không trích `.scala`).
+
+## Kết luận
+
+Tổng cộng **1 finding: 0 Critical, 0 Major, 1 Minor**.
+
+- **Minor (1)**: 10 edge nội bộ (`bus_full`, `bus_do_enq_ptr`, `bus_do_enq_stat`, `bus_enqptr_stat`, `bus_enqptr_ram`, `bus_empty`, `bus_do_deq_ptr`, `bus_do_deq_stat`, `bus_deqptr_stat`, `bus_deqptr_ram`) mang tín hiệu 1-bit (`full`, `empty`, `do_enq`, `do_deq`, `wrap`, `wrap_1`, `W0_addr`, `R0_addr`) nhưng vẽ bằng `shape=flexArrow` (kiểu quy ước dành cho bus đa-bit) thay vì đường mảnh `strokeWidth=2` theo đúng mục ARROW CONVENTION của `diagram_drawio_prompt.md`. Không gây sai lệch thông tin (nhãn không ghi khống dải bit), chỉ là lệch style kế thừa nguyên khối từ `Queue8_GemminiCmd_Diagram.drawio` (nơi các tín hiệu tương ứng thực sự là bus 3-bit).
+
+Không phát hiện lỗi rtl-fact, color-block, color-bus, cấu trúc XML (duplicate id / edge thiếu source-target), chồng lấn hình học, hay trích dẫn `.scala`. Toàn bộ tên tín hiệu, độ rộng bit và biểu thức trên sơ đồ đều khớp chính xác với `Queue2_GemminiCmd.sv` và `ram_2x274.sv`. Ngoại lệ màu "peer-distinguishing" (3 khối `deq_ctrl`/`enq_ptr`/`deq_ptr`) đã được tài liệu hoá đúng trong Legend và khớp verbatim với tham chiếu chuẩn `loadcontroller/Queue8_GemminiCmd_Diagram.drawio` nên không tính là lỗi.
+
+**Đánh giá tổng thể:** Sơ đồ đạt chất lượng cao, chỉ còn 1 vấn đề Minor thuộc về style mũi tên (không ảnh hưởng tính đúng đắn kỹ thuật). Sơ đồ **đủ điều kiện đưa vào bộ tài liệu chính thức ở trạng thái hiện tại**; khuyến nghị gộp finding #1 vào lượt chỉnh sửa tiếp theo (chi phí thấp, không bắt buộc phải sửa trước khi công bố).

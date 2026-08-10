@@ -1,0 +1,201 @@
+<mxfile host="app.diagrams.net" pages="1">
+    <diagram name="So do khoi hoat dong - Command Decode &amp; Classify" id="scdk1">
+        <mxGraphModel dx="377" dy="384" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1020" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="SƠ ĐỒ KHỐI HOẠT ĐỘNG — Khối 1: Command Decode &amp;amp; Classify (Giải mã &amp;amp; Phân loại lệnh)" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="16" width="1840" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="Logic tổ hợp (combinational), không lưu trạng thái. Với mỗi lệnh ở đầu ra Input Queue: (1) tách funct/rs1; (2) xác định DoConfig = (funct[6:0]==7'h0 &amp;amp;&amp;amp; rs1[1:0]==2'b10), sv:225; (3) tính dst_is_spad song song, sv:220. Sáu đích tiêu thụ: Input Queue (io_deq_ready, sv:446), Config cache (sv:309-316, sv:321-330), Control FSM (sv:305-308), DMACommandTracker (sv:237, sv:503), DMA Request Generation (sv:229, sv:514) và cổng ra io_dma_req_bits_dest (sv:521). Chiều tín hiệu: TRÁI → PHẢI." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="48" width="1840" height="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_in" value="INPUT" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="100" width="230" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_proc" value="KHỐI XỬ LÝ — Giải mã &amp;amp; Phân loại" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="100" width="850" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="hdr_out" value="OUTPUT" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="100" width="340" height="20" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="IN_cmd" value="&lt;b&gt;Input Queue (cmd_q) — Khối 6&lt;/b&gt;&lt;br&gt;_cmd_q_io_deq_valid&lt;br&gt;_cmd_q_io_deq_bits_cmd_inst_funct[6:0]&lt;br&gt;_cmd_q_io_deq_bits_cmd_rs1[63:0]&lt;br&gt;_cmd_q_io_deq_bits_cmd_rs2[63:0] — không dùng trong Khối 1, liệt kê để đối chiếu sv:188&lt;br&gt;(khai báo wire sv:185-189; cổng instance cmd_q sv:447-457)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="135" width="230" height="150" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="P1" value="&lt;b&gt;Tách trường lệnh (field extract)&lt;/b&gt;&lt;br&gt;funct[6:0] = _cmd_q_io_deq_bits_cmd_inst_funct&lt;br&gt;rs1[1:0] = _cmd_q_io_deq_bits_cmd_rs1[1:0]&lt;br&gt;(rs1[1:0] là trường cmd_type của lệnh CONFIG — sv:225)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="155" width="250" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="D1" value="&lt;b&gt;DoConfig ?&lt;/b&gt;&lt;br&gt;funct[6:0] == 7'h0 &amp;amp;&amp;amp;&lt;br&gt;rs1[1:0] == 2'b10&lt;br&gt;(sv:225)" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="140" width="300" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="B_true" value="&lt;b&gt;Nhánh Đúng — DoConfig = 1&lt;/b&gt;&lt;br&gt;Lệnh CONFIG cho đường mvout: không phát yêu cầu DMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="1080" y="172" width="160" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="B_false" value="&lt;b&gt;Nhánh Sai — DoConfig = 0&lt;/b&gt;&lt;br&gt;Lệnh không phải CONFIG (đường MVOUT): tiếp tục phát yêu cầu DMA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="340" width="300" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="P2" value="&lt;b&gt;Phân loại đích ghi&lt;/b&gt;&lt;br&gt;dst_is_spad = (funct[6:0] == 7'h17)&lt;br&gt;wire tổ hợp thuần, tính LUÔN LUÔN và song song với DoConfig, không phụ thuộc nhánh rẽ (sv:220)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="710" y="480" width="300" height="100" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="O_queue" value="&lt;b&gt;Input Queue (cmd_q) — Khối 6&lt;/b&gt;&lt;br&gt;io_deq_ready = _cmd_q_io_deq_valid &amp;amp; DoConfig khi control_state == 2'b00 (sv:446)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="130" width="340" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_cfg" value="&lt;b&gt;Config cache (Khối 2)&lt;/b&gt;&lt;br&gt;Điều kiện chung: ~(|control_state) &amp;amp; _cmd_q_io_deq_valid &amp;amp; DoConfig → nạp 12 thanh ghi cấu hình&lt;br&gt;(a) sv:309-313 — stride, activation, pool_stride, pool_size: KHÔNG có điều kiện gác bổ sung&lt;br&gt;(b) sv:315-316 — acc_scale: thêm rs2[63:32] != 32'hFFFFFFFF&lt;br&gt;(c) sv:321-324 — pool_out_dim, pool_orows, pool_ocols: thêm |{rs1[5:4], rs1[7:6]}&lt;br&gt;(d) sv:326-330 — pool_porows, pool_pocols, pool_upad, pool_lpad: thêm |rs1[5:4]" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#cdeb8b;strokeColor=#36393d;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="205" width="340" height="164" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_fsm1" value="&lt;b&gt;Control FSM (Khối 3)&lt;/b&gt;&lt;br&gt;DoConfig=1 → không cập nhật control_state, giữ nguyên IDLE 2'b00 (sv:305)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="384" width="340" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_fsm2" value="&lt;b&gt;Control FSM (Khối 3)&lt;/b&gt;&lt;br&gt;~DoConfig VÀ alloc fire (cmd_tracker_io_alloc_valid &amp;amp; _cmd_tracker_io_alloc_ready) → control_state := _last_row_T_30 ? {1'b1, |pool_stride} (2'b10 / 2'b11) : 2'h1 (2'b01) — sv:305-308&lt;br&gt;_last_row_T_30 = io_dma_req_ready &amp;amp; io_dma_req_valid (sv:238)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="454" width="340" height="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_tracker" value="&lt;b&gt;DMACommandTracker (Khối 5)&lt;/b&gt;&lt;br&gt;cmd_tracker_io_alloc_valid = ~(|control_state) &amp;amp; _cmd_q_io_deq_valid &amp;amp; ~DoConfig (sv:237), nối tới cổng io_alloc_valid tại sv:503&lt;br&gt;io_alloc_bits_tag_rob_id[5:0] lấy từ cmd_q (sv:505), không do Khối 1 lái" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="576" width="340" height="94" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_dmagen" value="&lt;b&gt;DMA Request Generation (Khối 4)&lt;/b&gt;&lt;br&gt;~DoConfig là một thành phần của io_dma_req_valid = ~(|control_state) &amp;amp; _cmd_q_io_deq_valid &amp;amp; ~DoConfig &amp;amp; _cmd_tracker_io_alloc_ready | … (sv:229)&lt;br&gt;dst_is_spad=1 → vaddr = rs1[31:0] + row_counter[11:0] × rs1[63:32] (sv:514)&lt;br&gt;dst_is_spad=0 → vaddr = rs1[39:0] + (porow_counter × pool_out_dim + pocol_counter, hoặc row_counter) × stride[39:0] (sv:514)&lt;br&gt;Chọn giữa hai công thức của nhánh dst_is_spad=0: _io_dma_req_bits_vaddr_T = (|pool_stride) | mvout_1d_enabled (sv:230, dùng tại sv:514)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="684" width="340" height="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="O_dest" value="&lt;b&gt;Cổng ra module: io_dma_req_bits_dest&lt;/b&gt;&lt;br&gt;io_dma_req_bits_dest = dst_is_spad (sv:521) — do một mình Khối 1 lái ⇒ tô theo màu Khối 1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fillColor=#b1ddf0;strokeColor=#10739e;fontSize=10;fontFamily=Helvetica;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="1520" y="874" width="340" height="56" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="E_in_p1" value="_cmd_q_io_deq_valid&lt;br&gt;funct[6:0]&lt;br&gt;rs1[63:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" source="IN_cmd" target="P1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_p1_d1" value="funct[6:0]&lt;br&gt;rs1[1:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="P1" target="D1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_p1_p2" value="funct[6:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="P1" target="P2" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="515" y="530"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="E_d1_btrue" value="Đúng:&lt;br&gt;DoConfig=1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#2d7600;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="D1" target="B_true" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_d1_bfalse" value="Sai:&lt;br&gt;DoConfig=0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#a50e0e;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="D1" target="B_false" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_bfalse_p2" value="Luồng điều khiển (nét đứt), không phải đường dữ liệu:&lt;br&gt;dst_is_spad được tính vô điều kiện (sv:220); giá trị chỉ&lt;br&gt;có hiệu lực khi io_dma_req_valid = 1, tức nhánh DoConfig = 0 (sv:229)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;dashed=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_false" target="P2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="E_btrue_queue" value="io_deq_ready (sv:446)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_true" target="O_queue" edge="1">
+                    <mxGeometry x="0.3" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1300" y="191"/>
+                            <mxPoint x="1300" y="158"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_btrue_cfg" value="nạp 12 thanh ghi CONFIG&lt;br&gt;(sv:309-330)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_true" target="O_cfg" edge="1">
+                    <mxGeometry x="0.5" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1340" y="210"/>
+                            <mxPoint x="1340" y="287"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_btrue_fsm1" value="giữ IDLE (sv:305)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_true" target="O_fsm1" edge="1">
+                    <mxGeometry x="0.7" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1380" y="229"/>
+                            <mxPoint x="1380" y="412"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="E_bfalse_fsm2" value="cập nhật control_state (sv:305-308)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_false" target="O_fsm2" edge="1">
+                    <mxGeometry x="0.575" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1240" y="359"/>
+                            <mxPoint x="1240" y="508"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_bfalse_tracker" value="cmd_tracker_io_alloc_valid (sv:237)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_false" target="O_tracker" edge="1">
+                    <mxGeometry x="0.52" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1160" y="378"/>
+                            <mxPoint x="1160" y="623"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_bfalse_dmagen" value="thành phần của io_dma_req_valid (sv:229)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="B_false" target="O_dmagen" edge="1">
+                    <mxGeometry x="0.48" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1080" y="397"/>
+                            <mxPoint x="1080" y="728"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="E_p2_dmagen" value="dst_is_spad → chọn công thức vaddr (sv:514)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="P2" target="O_dmagen" edge="1">
+                    <mxGeometry x="0.42" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1050" y="510"/>
+                            <mxPoint x="1050" y="816"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_p2_dest" value="dst_is_spad (sv:521)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;html=1;strokeWidth=1.6;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;fontFamily=Helvetica;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" source="P2" target="O_dest" edge="1">
+                    <mxGeometry x="0.43" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1030" y="550"/>
+                            <mxPoint x="1030" y="902"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="lg_title" value="&lt;b&gt;CHÚ GIẢI MÀU &amp;amp; HÌNH DẠNG&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="620" width="560" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_in" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="648" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_in" value="&lt;b&gt;Xanh dương&lt;/b&gt; = Input Queue (Khối 6): nguồn io_deq_valid/bits; đích io_deq_ready (sv:446)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="646" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_dec" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="682" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_dec" value="&lt;b&gt;Xanh nhạt&lt;/b&gt; = Command Decode &amp;amp; Classify (Khối 1): tách trường, DoConfig, dst_is_spad" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="680" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_cfg" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#cdeb8b;strokeColor=#36393d;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="716" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_cfg" value="&lt;b&gt;Lime&lt;/b&gt; = Config cache (Khối 2): đích của nhánh DoConfig=1 (sv:309-330)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="714" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_fsm" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="750" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_fsm" value="&lt;b&gt;Cam&lt;/b&gt; = Control FSM (Khối 3): đích của cả hai nhánh DoConfig (sv:305-308)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="748" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_dmagen" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="784" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_dmagen" value="&lt;b&gt;Tím&lt;/b&gt; = DMA Request Generation (Khối 4): đích ~DoConfig (sv:229), dst_is_spad (sv:514)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="782" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_sw_tracker" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="818" width="28" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_lb_tracker" value="&lt;b&gt;Xanh lá&lt;/b&gt; = DMACommandTracker (Khối 5): đích cmd_tracker_io_alloc_valid (sv:237, sv:503)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="56" y="816" width="580" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="lg_note" value="Hình chữ nhật = khối chức năng · Hình thoi = khối quyết định (rẽ nhánh Đúng/Sai) · Nét đứt = quan hệ luồng điều khiển, không phải đường dữ liệu.&lt;br&gt;&lt;b&gt;Quy ước màu:&lt;/b&gt; hộp nội bộ mang màu khối chức năng; cổng RA ngoài module mang màu của khối lái nó — io_dma_req_bits_dest do một mình Khối 1 lái (sv:521) nên mang màu Khối 1, không dùng màu vàng vốn chỉ dành cho cổng VÀO ngoài module.&lt;br&gt;Cổng ra do từ hai khối trở lên cùng lái được tô xám #bac8d3 (không xuất hiện trong sơ đồ này; xem io_busy sv:528 ở sơ đồ tổng quát).&lt;br&gt;Màu mũi tên = màu của khối NGUỒN phát tín hiệu. Mọi trích dẫn theo dạng sv:DÒNG trong StoreController.sv." style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;fontFamily=Helvetica;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="852" width="620" height="150" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
